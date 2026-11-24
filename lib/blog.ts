@@ -84,10 +84,10 @@ const blogPosts: BlogPost[] = [
     slug: 'i-built-a-bot-that-reviews-my-saved-reels',
     title: 'I Built a Bot That Reviews the Reels I Save and Never Watch',
     description:
-      'Every night, watch-later transcribes the videos I saved, has Claude Code fact-check each tip against my PC, and posts a verdict. Read-only by design, free and open source.',
+      'Every night, watch-later transcribes my saved reels, has Claude Code fact-check each tip against my PC, and posts a verdict. Read-only, free, open source.',
     publishedAt: '2026-11-24',
-    tags: ['Automation', 'AI', 'Claude Code', 'Python', 'Side Projects'],
-    readingTime: 4,
+    tags: ['AI Automation', 'Claude Code', 'Python', 'Solo Development'],
+    readingTime: 5,
     content: IBuiltABotThatReviewsMySavedReels,
     draft: false,
   },
