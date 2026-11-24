@@ -12,6 +12,7 @@ import LifecycleMarketingProgramFromScratch from '@/content/blog/lifecycle-marke
 import JobHuntingIsAFunnelProblem from '@/content/blog/job-hunting-is-a-funnel-problem';
 import HowToBuildAJobHuntSystemWithClaudeCode from '@/content/blog/how-to-build-a-job-hunt-system-with-claude-code';
 import HowIKeptWebinarRegistrationsFromWreckingOurCRM from '@/content/blog/how-i-kept-1900-webinar-registrations-from-wrecking-our-crm';
+import IBuiltABotThatReviewsMySavedReels from '@/content/blog/i-built-a-bot-that-reviews-my-saved-reels';
 
 export interface BlogPost {
   slug: string;
@@ -77,6 +78,17 @@ const blogPosts: BlogPost[] = [
     tags: ['Marketing', 'Engineering', 'Automation', 'CRM', 'Lifecycle Marketing', 'B2B', 'Technical'],
     readingTime: 10,
     content: LifecycleMarketingProgramFromScratch,
+    draft: false,
+  },
+  {
+    slug: 'i-built-a-bot-that-reviews-my-saved-reels',
+    title: 'I Built a Bot That Reviews the Reels I Save and Never Watch',
+    description:
+      'Every night, watch-later transcribes the videos I saved, has Claude Code fact-check each tip against my PC, and posts a verdict. Read-only by design, free and open source.',
+    publishedAt: '2026-11-24',
+    tags: ['Automation', 'AI', 'Claude Code', 'Python', 'Side Projects'],
+    readingTime: 4,
+    content: IBuiltABotThatReviewsMySavedReels,
     draft: false,
   },
   {
