@@ -12,25 +12,25 @@ const COLORS: Record<string, string> = {
   r: "#8f8f8f",
   g: "#858585",
   e: "#0085ad", // eyes
-  h: "#d2d2d2", // hands
-  // The jacket is a little lighter than the original, so it shows on the dark page.
-  a: "#85868f", // sleeve
-  j: "#5c5d66",
-  k: "#4a4b53",
-  l: "#3c3d45",
-  p: "#30313a", // legs
+  h: "#9e9e9e", // hand and feet
+  // His clothes are the original greys, made lighter so they show on the dark page.
+  j: "#626262", // jacket
+  k: "#505050",
+  l: "#404040",
+  o: "#2e2e2e", // cuff
+  p: "#343434", // legs
 };
 const BODY = [
   "..dyycccc",
   ".cdyyyyydc",
   "ccydccddyc",
   "cdccsssccc",
-  "grssessesg",
-  "grssessesg",
+  "grsssssssg",
+  "grsssssssg",
   "grsssssssg",
   ".gggggggg",
   "..lkjjjl",
-  "..lkljjl",
+  "..lkojjl",
   "..lkhjjl",
   "..lkhjjl",
   "...pppp",
@@ -38,11 +38,7 @@ const BODY = [
   "...h..h",
 ];
 const EYES = [[4, 4], [7, 4], [4, 5], [7, 5]];
-const ARM = [[8, 8], [9, 8], [10, 8], [10, 7], [11, 7], [11, 6]];
-const HANDS = [
-  [[10, 4], [11, 4], [10, 5], [11, 5]],
-  [[12, 4], [13, 4], [12, 5], [13, 5]],
-];
+const LOOKING = EYES.map(([x, y]) => [x + 1, y]);
 
 // The openings inside letters, in ems: from the left of the word, and from the middle of the line.
 const PIXEL = 0.02;
@@ -74,19 +70,17 @@ function Pixels({ at, fill, className }: { at: number[][]; fill: string; classNa
 
 function PixelGuy() {
   return (
-    <svg viewBox="0 0 14 15" className={styles.guy}>
+    <svg viewBox="0 0 10 15" className={styles.guy}>
       {BODY.flatMap((row, y) =>
         [...row].map((pixel, x) => pixel !== "." && <Pixels key={`${x} ${y}`} at={[[x, y]]} fill={COLORS[pixel]} />),
       )}
-      <Pixels at={EYES} fill={COLORS.s} className={styles.blink} />
-      <Pixels at={ARM} fill={COLORS.a} />
-      <Pixels at={HANDS[0]} fill={COLORS.h} className={styles.waveIn} />
-      <Pixels at={HANDS[1]} fill={COLORS.h} className={styles.waveOut} />
+      <Pixels at={EYES} fill={COLORS.e} className={styles.ahead} />
+      <Pixels at={LOOKING} fill={COLORS.e} className={styles.aside} />
     </svg>
   );
 }
 
-/** The name, with a small visitor who pops up inside its letters and waves. */
+/** The name, with a small visitor who pops up inside its letters and looks around. */
 export function Name({ className }: { className: string }) {
   const name = useRef<HTMLHeadingElement>(null);
   const last = useRef(-1);
@@ -139,8 +133,8 @@ export function Name({ className }: { className: string }) {
                         width: em(hole.w + 2 * EDGE),
                         height: em(hole.h + 2 * EDGE),
                         borderRadius: hole.round,
-                        "--size": em(14 * PIXEL),
-                        "--left": em((hole.w + 2 * EDGE - 14 * PIXEL) / 2),
+                        "--size": em(10 * PIXEL),
+                        "--left": em((hole.w + 2 * EDGE - 10 * PIXEL) / 2),
                         "--top": em(hole.h + EDGE - hole.rows * PIXEL),
                         "--down": em(hole.rows * PIXEL + EDGE),
                       } as CSSProperties

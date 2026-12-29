@@ -12,9 +12,8 @@
   shape-rendering: crispEdges;
   animation: visit 3.6s both;
 }
-.waveIn { animation: wave 0.5s steps(1) infinite; }
-.waveOut { animation: wave 0.5s steps(1) -0.25s infinite; }
-.blink { opacity: 0; animation: blink 3.6s steps(1); }
+.ahead { animation: ahead 3.6s steps(1); }
+.aside { opacity: 0; animation: aside 3.6s steps(1); }
 
 /* Moves in small jumps, like the pixel art it is. */
 @keyframes visit {
@@ -23,5 +22,9 @@
   90% { animation-timing-function: steps(6); }
   100% { transform: translateY(var(--down)); }
 }
-@keyframes wave { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
-@keyframes blink { 0%, 100% { opacity: 0; } 80% { opacity: 1; } 84% { opacity: 0; } }
+/* Neither pair of eyes shows during a blink. */
+@keyframes ahead {
+  0%, 28%, 64%, 80%, 100% { opacity: 1; }
+  24%, 38%, 76% { opacity: 0; }
+}
+@keyframes aside { 0%, 64%, 100% { opacity: 0; } 38% { opacity: 1; } }

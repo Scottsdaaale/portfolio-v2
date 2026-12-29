@@ -96,8 +96,8 @@ export function Speed() {
     <section className={`${styles.wrap} ${styles.section}`}>
       <h2>Campaign setup cut to under 30 minutes</h2>
       <p className={styles.lede}>
-        Setting up each send used to take over an hour. I wrote an AI guide, a component library, and a style guide, so
-        a new email starts from those three files instead of a blank page.
+        I built an AI system that knew our brand guidelines and every piece our emails were made of. I pasted in the
+        copy from our copywriter, and it built the email. After a few tweaks, it was ready to send.
       </p>
       <div className={styles.times}>
       <dl>
