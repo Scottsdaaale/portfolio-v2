@@ -1,17 +1,20 @@
 import type { Metadata } from "next";
-import { JetBrains_Mono, Outfit } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { GoogleAnalytics } from "@/components/analytics";
 
-const outfit = Outfit({
-  subsets: ["latin"],
-  weight: ["300", "400", "500"],
+// Kept in the repo, so a build never depends on Google Fonts being reachable.
+const outfit = localFont({
+  src: "./fonts/outfit-latin.woff2",
+  weight: "300 500",
   variable: "--font-outfit",
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
+const jetbrainsMono = localFont({
+  src: "./fonts/jetbrains-mono-latin.woff2",
+  weight: "400",
   variable: "--font-jetbrains-mono",
+  preload: false,
 });
 
 export const metadata: Metadata = {
