@@ -3,100 +3,52 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* Blog Content Styles */
-.blog-content {
-  @apply text-foreground leading-relaxed;
+/* The whole site shares these. Sizes step up on large monitors, below. */
+:root {
+  --ink: #101114;
+  --text: #ededed;
+  --grey: #b4b4bb;
+  --line: #3a3b42;
+  --panel: #1b1c21;
+  --teal: #3fd6c0;
+  --yellow: #ffc93c;
+  --pink: #ff7fb0;
+  --next: #e8835f;
+  --error: #ff8f82;
+
+  --page: 1440px;
+  --k: 1;
+  --pad: clamp(24px, 5vw, 72px);
+  /* Space between a heading and its content, two sections, and two parts of a page. */
+  --below: clamp(32px, 3.4vw, 56px);
+  --between: clamp(96px, 10vw, 168px);
+  --break: calc(var(--between) * 1.45);
+
+  --brand-paper: var(--ink);
+  --brand-ink: var(--text);
+  --brand-accent: var(--next);
+}
+@media (min-width: 1800px) {
+  :root { --page: min(82vw, 1920px); --k: 1.1; }
+}
+@media (min-width: 2300px) {
+  :root { --k: 1.24; }
 }
 
-.blog-content h1 {
-  @apply font-display text-3xl md:text-4xl tracking-tight mb-6 mt-12 first:mt-0 text-foreground;
+html {
+  background: var(--ink);
+  color-scheme: dark;
 }
-
-.blog-content h2 {
-  @apply font-display text-2xl md:text-3xl tracking-tight mb-4 mt-12 first:mt-0 text-foreground;
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
 }
-
-.blog-content h3 {
-  @apply font-display text-xl md:text-2xl tracking-tight mb-3 mt-8 first:mt-0 text-foreground;
-}
-
-.blog-content h4 {
-  @apply font-mono text-[0.7rem] uppercase tracking-[0.15em] mb-3 mt-8 first:mt-0 text-muted-foreground;
-}
-
-.blog-content p {
-  @apply mb-5 text-foreground leading-relaxed;
-}
-
-.blog-content ul, .blog-content ol {
-  @apply mb-5 ml-6 space-y-2;
-}
-
-.blog-content ul {
-  @apply list-disc marker:text-brand;
-}
-
-.blog-content ol {
-  @apply list-decimal marker:text-brand;
-}
-
-.blog-content li {
-  @apply text-foreground leading-relaxed;
-}
-
-.blog-content blockquote {
-  @apply border-l-2 border-brand pl-6 py-1 my-8 text-muted-foreground;
-}
-
-.blog-content blockquote p {
-  @apply font-display text-xl md:text-2xl leading-snug tracking-tight not-italic;
-}
-
-.blog-content strong {
-  @apply font-semibold text-foreground;
-}
-
-.blog-content em {
-  @apply italic;
-}
-
-.blog-content code {
-  @apply bg-muted px-1.5 py-0.5 text-sm font-mono;
-}
-
-.blog-content pre {
-  @apply bg-muted border border-border p-4 overflow-x-auto my-6;
-}
-
-.blog-content pre code {
-  @apply bg-transparent p-0;
-}
-
-.blog-content a {
-  @apply text-brand hover:opacity-80 underline decoration-brand/40 hover:decoration-brand underline-offset-4 transition-colors;
-}
-
-.blog-content hr {
-  @apply border-border my-10;
-}
-
-.blog-content img {
-  @apply w-full max-w-2xl mx-auto my-8 block;
-}
-
-/* ============================================================
-   ACTIVE THEME
-   Change this one import to retheme the entire site.
-   Preview all options at /palette-preview
-   ============================================================ */
-@import "./themes/amber.css";
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-brand: var(--brand-accent);
-  --font-sans: var(--font-instrument-sans);
-  --font-display: var(--font-fraunces);
+  --font-sans: var(--font-outfit);
+  --font-display: var(--font-outfit);
   --font-mono: var(--font-jetbrains-mono);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
@@ -209,32 +161,22 @@
   }
 }
 
-/* Print Styles */
+/* Print: black on white. Every color above comes from these tokens. */
 @media print {
   @page {
     margin: 0.5in;
     size: letter;
   }
 
-  /* Force black-on-white regardless of theme or dark mode.
-     All semantic colors derive from these three tokens. */
-  :root,
-  .dark {
-    --brand-paper: oklch(1 0 0);
-    --brand-ink: oklch(0.15 0 0);
-    --brand-accent: oklch(0.3 0 0);
+  :root {
+    --ink: #fff;
+    --text: #111;
+    --grey: #444;
+    --line: #bbb;
+    --panel: #f2f2f2;
+    --next: #111;
+    --k: 0.62;
   }
 
-  body {
-    -webkit-print-color-adjust: exact;
-    color-adjust: exact;
-  }
-
-  /* Hide navigation and other non-essential elements */
-  nav,
-  header,
-  footer,
-  .no-print {
-    display: none !important;
-  }
+  html { color-scheme: light; }
 }

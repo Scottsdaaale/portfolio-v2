@@ -1,0 +1,27 @@
+.contact { scroll-margin-top: 48px; display: grid; gap: var(--below); }
+.contact p { max-width: 30em; margin-top: 18px; font-weight: 300; font-size: clamp(20px, 1.6vw, calc(24px * var(--k))); line-height: 1.4; }
+.contact h2 { font-size: clamp(38px, 4.3vw, calc(62px * var(--k))); text-wrap: balance; }
+.form { position: relative; display: grid; gap: 22px; }
+.two { display: grid; gap: 22px; }
+.trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.form { font-size: clamp(18px, 1.35vw, calc(20px * var(--k))); }
+.form label { display: block; margin-bottom: 8px; }
+.form input,
+.form textarea { display: block; box-sizing: border-box; width: 100%; min-height: 54px; padding: 13px 16px; border: 2px solid var(--line); border-radius: 10px; background: var(--panel); color: var(--text); font: inherit; line-height: 1.4; }
+.form textarea { min-height: 150px; resize: vertical; }
+.form input:focus-visible,
+.form textarea:focus-visible { outline: 0; border-color: var(--text); }
+.form [aria-invalid="true"] { border-color: var(--error); }
+.form :disabled { opacity: 0.55; }
+.contact .problem { margin-top: 8px; color: var(--error); font-size: 0.9em; font-weight: 400; }
+.contact .sent { margin: 0; font-size: 1em; font-weight: 400; }
+.optional { color: var(--grey); }
+.form button { justify-self: start; min-height: 54px; padding: 0 30px; border-radius: 27px; background: var(--text); color: var(--ink); font-weight: 500; cursor: pointer; }
+.form button:hover { background: #fff; }
+
+@media (min-width: 700px) {
+  .two { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 900px) {
+  .contact { grid-template-columns: minmax(0, 0.7fr) minmax(0, 1fr); gap: clamp(48px, 6vw, 110px); }
+}

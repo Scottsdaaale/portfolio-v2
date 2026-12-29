@@ -1,0 +1,88 @@
+.resume { --gap: clamp(28px, 4vw, 64px); }
+.head { margin-top: clamp(48px, 6vw, 104px); }
+.head h1 { margin-left: -0.03em; }
+.role { margin-top: 18px; font-size: clamp(21px, 1.9vw, calc(28px * var(--k))); font-weight: 300; line-height: 1.35; }
+.contact { list-style: none; margin: 24px 0 0; padding: 0; color: var(--grey); overflow-wrap: anywhere; }
+.contact li { padding: 4px 0; }
+.download { display: inline-flex; align-items: center; min-height: 54px; margin-top: 28px; padding: 0 30px; border-radius: 27px; background: var(--text); color: var(--ink); font-weight: 500; }
+.resume .download { text-decoration: none; }
+.download:hover { background: #fff; }
+.summary { max-width: 40em; margin-top: var(--below); font-size: clamp(20px, 1.7vw, calc(25px * var(--k))); font-weight: 300; line-height: 1.45; }
+
+.metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 20px; margin-top: var(--below); }
+.metrics > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+.metrics dt { margin-top: 6px; color: var(--grey); line-height: 1.3; }
+.metrics dd { font-size: clamp(46px, 5vw, calc(76px * var(--k))); font-weight: 300; line-height: 1; letter-spacing: -0.03em; }
+
+.resume section { margin-top: var(--between); }
+.resume h2 { font-size: clamp(38px, 4.3vw, calc(62px * var(--k))); }
+.resume h3 { font-size: clamp(24px, 2.1vw, calc(31px * var(--k))); font-weight: 400; line-height: 1.2; letter-spacing: -0.01em; }
+.job { margin-top: var(--below); }
+.job + .job { margin-top: calc(var(--below) * 1.6); }
+.when,
+.company,
+.date { color: var(--grey); }
+.when { margin-bottom: 14px; }
+.company { margin-top: 6px; }
+.about { max-width: 40em; margin-top: 18px; }
+.group { margin-top: 30px; }
+.group h4 { font-weight: 500; }
+.group ul { max-width: 42em; margin: 10px 0 0; padding-left: 1.2em; list-style: disc; }
+.group li { margin-bottom: 9px; padding-left: 0.2em; }
+.group li::marker { color: var(--next); }
+
+.projects { display: grid; gap: 40px var(--gap); margin-top: var(--below); }
+.projects p { max-width: 36em; margin-top: 10px; }
+.projects .date { margin-top: 6px; }
+
+.rows { margin-top: calc(var(--below) - 16px); }
+.rows > div { padding: 16px 0; }
+.rows dt { font-weight: 500; }
+.rows dd { max-width: 40em; margin-top: 4px; }
+.rows span { display: block; margin-top: 4px; color: var(--grey); font-weight: 400; }
+
+@media (min-width: 900px) {
+  .head { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--gap); }
+  .contact { flex: none; margin: 0; }
+  .metrics { grid-template-columns: repeat(4, 1fr); }
+  .job,
+  .rows > div { display: grid; grid-template-columns: minmax(0, 0.42fr) minmax(0, 1fr); column-gap: var(--gap); }
+  .rows dd { margin: 0; }
+  .projects { grid-template-columns: 1fr 1fr; gap: 56px var(--gap); }
+}
+
+@media print {
+  .resume { font-size: 9.5pt; line-height: 1.36; }
+  .download { display: none; }
+  .head { display: flex; justify-content: space-between; align-items: flex-end; margin: 0; }
+  .head h1 { font-size: 30pt; }
+  .role { margin-top: 4pt; font-size: 12pt; }
+  .contact { margin: 0; }
+  .contact li { padding: 0; }
+  .resume a { text-decoration: none; }
+  .summary { max-width: none; margin-top: 10pt; font-size: 10.5pt; font-weight: 400; }
+  .metrics { grid-template-columns: repeat(4, 1fr); margin-top: 10pt; }
+  .metrics dd { font-size: 20pt; }
+  .metrics dt { margin-top: 2pt; }
+  .resume section { margin-top: 16pt; }
+  .resume h2 { font-size: 17pt; break-after: avoid; }
+  .resume h3 { font-size: 12pt; break-after: avoid; }
+  .job,
+  .rows > div { display: grid; grid-template-columns: 1.45in 1fr; column-gap: 0.2in; }
+  .job,
+  .job + .job { margin-top: 8pt; }
+  .when { margin: 0; }
+  .company { margin-top: 1pt; }
+  .about { max-width: none; margin-top: 4pt; }
+  .group { margin-top: 7pt; break-inside: avoid; }
+  .group ul { max-width: none; margin-top: 2pt; }
+  .group li { margin-bottom: 2pt; }
+  .projects { grid-template-columns: 1fr 1fr; gap: 10pt 0.3in; margin-top: 8pt; }
+  .projects article { break-inside: avoid; }
+  .projects p,
+  .projects .date { margin-top: 2pt; }
+  .rows { margin-top: 4pt; }
+  .rows > div { padding: 3pt 0; break-inside: avoid; }
+  .rows dd { max-width: none; margin: 0; }
+  .rows span { margin: 0; }
+}

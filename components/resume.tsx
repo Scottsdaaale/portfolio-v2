@@ -1,6 +1,8 @@
 "use client";
 
-import { Download } from "lucide-react";
+import { EMAIL } from "@/components/navigation";
+import { trackDownloadResume } from "@/lib/analytics";
+import styles from "./resume.module.css";
 
 const metrics = [
   { metric: "187", label: "Campaigns last year" },
@@ -82,7 +84,7 @@ const projects = [
     date: "2025",
     description:
       "Production SaaS for dental practice licensure and compliance management, built completely solo. Multi-tenant org management with role-based access, AI-powered document analysis, automated licensure tracking with real-time dashboards, and state compliance database",
-    tech: "Next.js · PostgreSQL · AWS Amplify · AI Document Analysis · Multi-tenant Architecture",
+    tech: "Next.js, PostgreSQL, AWS Amplify, AI Document Analysis, Multi-tenant Architecture",
     link: "mymedpath.com",
   },
   {
@@ -90,7 +92,7 @@ const projects = [
     date: "2024 – 2026",
     description:
       "Full B2B/B2C lifecycle program connecting four platforms via webhook and API orchestration: lead capture, demo nurture, booking recovery, post-purchase onboarding, and renewal flows. 187 campaigns totaling 2M+ sends last year",
-    tech: "Brevo · Pipeline CRM · Stripe · Calendly · Webhooks · REST APIs",
+    tech: "Brevo, Pipeline CRM, Stripe, Calendly, Webhooks, REST APIs",
     link: null,
   },
   {
@@ -98,7 +100,7 @@ const projects = [
     date: "2024 – 2026",
     description:
       "Registration infrastructure handling 7 webinars and 1,900+ registrations with audience segmentation, multi-webinar deduplication, calendar adds, and progressive profiling surveys",
-    tech: "Brevo · AWS Lambda · Webhooks · MJML",
+    tech: "Brevo, AWS Lambda, Webhooks, MJML",
     link: null,
   },
   {
@@ -106,7 +108,7 @@ const projects = [
     date: "2024 – 2026",
     description:
       "Finance dashboards pulling live data from Mercury, Stripe, and Pipeline CRM, Freshdesk analytics, email automation monitoring, invoice generation, and automated weekly business review reporting",
-    tech: "Next.js · Flask · Mercury API · Stripe API · Freshdesk API",
+    tech: "Next.js, Flask, Mercury API, Stripe API, Freshdesk API",
     link: null,
   },
   {
@@ -114,7 +116,7 @@ const projects = [
     date: "2024",
     description:
       "Built yourtrainingprovider.com full stack with a custom in-house CMS: blog management, ad injection into blog content, tag-based training recommendations, and expert profile management",
-    tech: "React · Flask · Custom CMS · Lead Capture · SEO",
+    tech: "React, Flask, Custom CMS, Lead Capture, SEO",
     link: "yourtrainingprovider.com",
   },
   {
@@ -122,7 +124,7 @@ const projects = [
     date: "2024 – 2025",
     description:
       "Built transactional email delivery infrastructure for the company LMS using AWS SES, SQS, and Lambda, supporting onboarding of the first 100 users",
-    tech: "AWS SES · AWS SQS · AWS Lambda",
+    tech: "AWS SES, AWS SQS, AWS Lambda",
     link: null,
   },
 ];
@@ -131,32 +133,32 @@ const skillGroups = [
   {
     label: "Lifecycle & Automation",
     skills:
-      "Lifecycle Marketing · Marketing Automation · Marketing Operations · Email Marketing · Customer Segmentation · Attribution Tracking · Behavioral Triggers · MarTech",
+      "Lifecycle Marketing, Marketing Automation, Marketing Operations, Email Marketing, Customer Segmentation, Attribution Tracking, Behavioral Triggers, MarTech",
   },
   {
     label: "Martech Platforms",
     skills:
-      "Brevo · HubSpot · Pipeline CRM · Stripe · Calendly · Zapier · Freshdesk · Mercury · MJML",
+      "Brevo, HubSpot, Pipeline CRM, Stripe, Calendly, Zapier, Freshdesk, Mercury, MJML",
   },
   {
     label: "Languages & Frameworks",
     skills:
-      "Python · JavaScript · TypeScript · Next.js · React · Flask · HTML · CSS · Tailwind CSS",
+      "Python, JavaScript, TypeScript, Next.js, React, Flask, HTML, CSS, Tailwind CSS",
   },
   {
     label: "APIs & Integration",
     skills:
-      "REST APIs · Webhooks · Webhook Orchestration · API Integration · Cross-System Attribution · Data Sync",
+      "REST APIs, Webhooks, Webhook Orchestration, API Integration, Cross-System Attribution, Data Sync",
   },
   {
     label: "Cloud & Data",
     skills:
-      "AWS Lambda · AWS S3 · AWS SES · AWS SQS · AWS Amplify · PostgreSQL · SQL",
+      "AWS Lambda, AWS S3, AWS SES, AWS SQS, AWS Amplify, PostgreSQL, SQL",
   },
   {
     label: "AI-Assisted Development",
     skills:
-      "Claude · Cursor · Prompt Engineering · Context Documents · Integration Templates",
+      "Claude, Cursor, Prompt Engineering, Context Documents, Integration Templates",
   },
 ];
 
@@ -177,265 +179,130 @@ const education = [
   },
 ];
 
-const folioLabel =
-  "font-mono text-[0.65rem] uppercase tracking-[0.2em] text-muted-foreground";
-
-function SectionLabel({ num, title }: { num: string; title: string }) {
-  return (
-    <div className={`${folioLabel} mb-2`}>
-      <span className="text-brand mr-2">{num}</span>
-      {title}
-    </div>
-  );
-}
-
 export function Resume() {
-  const handleDownload = () => {
-    const link = document.createElement("a");
-    link.href = "/scotty-peterson-resume.pdf";
-    link.download = "Scotty Peterson - Resume.pdf";
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-  };
-
   return (
-    <div className="px-6 md:px-12 pt-24 pb-16 print:p-0">
-      <div className="max-w-5xl mx-auto print:max-w-none">
-        {/* Download button */}
-        <button
-          onClick={handleDownload}
-          className="fixed bottom-6 right-6 z-50 print:hidden inline-flex items-center gap-2 font-mono text-[0.65rem] uppercase tracking-[0.15em] px-5 py-3 border border-foreground bg-foreground text-background hover:bg-transparent hover:text-foreground transition-colors shadow-lg"
-        >
-          <Download className="h-3.5 w-3.5" />
-          Download PDF
-        </button>
-
-        {/* Folio strip */}
-        <div
-          className={`flex items-center justify-between py-4 border-t border-border ${folioLabel} mb-10 print:mb-6`}
-        >
-          <span>
-            <span className="text-brand mr-2">CV</span>Resume
-          </span>
-          <span className="hidden sm:block">Scotty Peterson · 2026</span>
+    <div className={styles.resume}>
+      <div className={styles.head}>
+        <div>
+          <h1>Scotty Peterson</h1>
+          <p className={styles.role}>Lifecycle Marketing Engineer, Marketing Technologist</p>
         </div>
-
-        {/* Header */}
-        <header className="grid lg:grid-cols-12 gap-8 lg:gap-0 mb-14 print:mb-8 print:grid-cols-12 print:gap-0">
-          <div className="lg:col-span-8 lg:pr-12 print:col-span-8 print:pr-8">
-            <h1 className="font-display text-[clamp(2.5rem,5vw,4rem)] leading-[1.02] tracking-tight mb-3 print:text-4xl">
-              Scotty Peterson
-            </h1>
-            <p className="text-lg md:text-xl text-muted-foreground print:text-base">
-              Lifecycle Marketing Engineer · Marketing Technologist
-            </p>
-          </div>
-          <div className="lg:col-span-4 lg:border-l border-border lg:pl-8 print:col-span-4 print:border-l print:pl-8 flex flex-col justify-center gap-1.5 font-mono text-xs text-muted-foreground">
-            <span>scottpetersonSE@gmail.com</span>
-            <span>New Haven, CT</span>
-            <span>github.com/Scottsdaaale</span>
-            <span>linkedin.com/in/scotty-peterson</span>
-          </div>
-        </header>
-
-        {/* Summary */}
-        <section className="mb-12 print:mb-6 print:break-inside-avoid">
-          <SectionLabel num="01" title="Summary" />
-          <div className="border-t border-border pt-6 grid lg:grid-cols-12 gap-0 print:grid-cols-12">
-            <p className="lg:col-span-9 print:col-span-12 leading-relaxed text-foreground/90 print:text-sm">
-              Lifecycle marketing engineer who designs and ships the technical
-              systems behind marketing automation programs. End-to-end
-              ownership of lead capture, CRM integration, email automation,
-              post-purchase nurture sequences, and webinar registration
-              infrastructure. Connects marketing platforms, CRMs, payment
-              systems, and scheduling tools into automated customer journeys
-              that run without manual intervention. Leans heavily on
-              AI-assisted development to ship at the pace of a small
-              engineering team.
-            </p>
-          </div>
-        </section>
-
-        {/* Metrics */}
-        <section className="mb-12 print:mb-6 print:break-inside-avoid">
-          <SectionLabel num="02" title="Key numbers" />
-          <div className="border border-border grid grid-cols-2 md:grid-cols-4 print:grid-cols-4">
-            {metrics.map((item, i) => (
-              <div
-                key={item.label}
-                className={`px-5 py-4 print:px-3 print:py-2 ${
-                  i > 0 ? "border-t md:border-t-0 md:border-l border-border print:border-t-0 print:border-l" : ""
-                } ${i === 2 ? "border-t md:border-t-0" : ""}`}
-              >
-                <div className="font-display text-2xl md:text-3xl mb-1 print:text-xl">
-                  {item.metric}
-                </div>
-                <div className="font-mono text-[0.6rem] uppercase tracking-[0.12em] text-muted-foreground leading-snug text-balance">
-                  {item.label}
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* Experience */}
-        <section className="mb-12 print:mb-6">
-          <SectionLabel num="03" title="Experience" />
-          <div className="border-t border-border">
-            {experiences.map((exp) => (
-              <article
-                key={`${exp.company}-${exp.title}`}
-                className="py-8 border-b border-border print:py-4"
-              >
-                {/* Role header */}
-                <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 mb-3 print:break-inside-avoid">
-                  <div>
-                    <h3 className="font-display text-xl leading-tight tracking-tight mb-1 print:text-base">
-                      {exp.title}
-                    </h3>
-                    <div className="text-sm text-muted-foreground">
-                      {exp.company}
-                    </div>
-                  </div>
-                  <div className="font-mono text-[0.65rem] uppercase tracking-[0.12em] text-muted-foreground leading-relaxed sm:text-right shrink-0">
-                    {exp.duration}
-                    <br />
-                    {exp.location} · {exp.type}
-                  </div>
-                </div>
-                {exp.description && (
-                  <p className="text-sm text-muted-foreground leading-relaxed mb-6 max-w-3xl print:mb-3 print:text-xs">
-                    {exp.description}
-                  </p>
-                )}
-
-                {/* Achievement groups */}
-                {exp.groups.length > 0 && (
-                  <div className="border-t border-border">
-                    {exp.groups.map((group) => (
-                    <div
-                      key={group.label}
-                      className="grid md:grid-cols-12 gap-2 md:gap-0 py-5 border-b border-border last:border-b-0 last:pb-0 print:grid-cols-12 print:py-3 print:break-inside-avoid"
-                    >
-                      <div className="md:col-span-3 md:pr-6 print:col-span-3 font-mono text-[0.65rem] uppercase tracking-[0.15em] text-brand pt-0.5">
-                        {group.label}
-                      </div>
-                      <div className="md:col-span-9 md:border-l border-border md:pl-8 print:col-span-9 print:border-l print:pl-6">
-                        <ul className="space-y-2 print:space-y-1">
-                          {group.items.map((item, i) => (
-                            <li
-                              key={i}
-                              className="text-sm leading-relaxed pl-4 relative print:text-xs text-foreground/90"
-                            >
-                              <span className="absolute left-0 text-brand">
-                                ·
-                              </span>
-                              {item}
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    </div>
-                  ))}
-                  </div>
-                )}
-              </article>
-            ))}
-          </div>
-        </section>
-
-        {/* Projects */}
-        <section className="mb-12 print:mb-6">
-          <SectionLabel num="04" title="Technical projects" />
-          <div className="border-t border-border grid md:grid-cols-2 print:grid-cols-2">
-            {projects.map((project, i) => (
-              <div
-                key={project.title}
-                className={`py-6 print:py-3 print:break-inside-avoid md:pr-8 ${
-                  i % 2 === 1 ? "md:border-l border-border md:pl-8 md:pr-0 print:border-l print:pl-6" : ""
-                } ${i > 1 ? "border-t border-border print:border-t" : i === 1 ? "border-t md:border-t-0 border-border" : ""}`}
-              >
-                <div className="flex items-baseline justify-between gap-4 mb-2">
-                  <h3 className="font-display text-lg leading-tight tracking-tight print:text-sm">
-                    {project.title}
-                  </h3>
-                  <span className="font-mono text-[0.65rem] uppercase tracking-[0.12em] text-muted-foreground shrink-0">
-                    {project.date}
-                  </span>
-                </div>
-                <p className="text-sm text-muted-foreground leading-relaxed mb-3 print:text-xs print:mb-1">
-                  {project.description}
-                </p>
-                <p className="font-mono text-xs text-muted-foreground tracking-wide print:text-[0.6rem]">
-                  {project.tech}
-                </p>
-                {project.link && (
-                  <p className="font-mono text-xs text-brand mt-1 print:text-[0.6rem]">
-                    {project.link}
-                  </p>
-                )}
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* Skills */}
-        <section className="mb-12 print:mb-6 print:break-inside-avoid">
-          <SectionLabel num="05" title="Skills" />
-          <div className="border-t border-border">
-            {skillGroups.map((group) => (
-              <div
-                key={group.label}
-                className="grid md:grid-cols-12 gap-1 md:gap-0 py-4 border-b border-border print:grid-cols-12 print:py-2"
-              >
-                <div className="md:col-span-4 md:pr-8 print:col-span-4 font-mono text-[0.65rem] uppercase tracking-[0.15em] text-muted-foreground flex items-center">
-                  {group.label}
-                </div>
-                <div className="md:col-span-8 md:border-l border-border md:pl-8 print:col-span-8 print:border-l print:pl-6 text-sm leading-relaxed print:text-xs text-foreground/90">
-                  {group.skills}
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* Education */}
-        <section className="mb-12 print:mb-0 print:break-inside-avoid">
-          <SectionLabel num="06" title="Education & certifications" />
-          <div className="border-t border-border">
-            {education.map((edu) => (
-              <div
-                key={edu.institution}
-                className="grid md:grid-cols-12 gap-2 md:gap-0 py-6 border-b border-border print:grid-cols-12 print:py-3"
-              >
-                <div className="md:col-span-4 md:pr-8 print:col-span-4">
-                  <div className="font-display text-lg tracking-tight print:text-sm">
-                    {edu.institution}
-                  </div>
-                  <div className="font-mono text-[0.65rem] uppercase tracking-[0.12em] text-muted-foreground mt-1">
-                    {edu.duration}
-                  </div>
-                </div>
-                <div className="md:col-span-8 md:border-l border-border md:pl-8 print:col-span-8 print:border-l print:pl-6 flex flex-col justify-center">
-                  <div className="text-sm mb-1 print:text-xs">{edu.degree}</div>
-                  <p className="text-sm text-muted-foreground leading-relaxed print:text-xs">
-                    {edu.description}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* Footer strip */}
-        <div
-          className={`pt-6 border-t border-border flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 ${folioLabel} print:hidden`}
-        >
-          <span>Scotty Peterson</span>
-          <span>{new Date().getFullYear()}</span>
-        </div>
+        <ul className={styles.contact}>
+          <li>New Haven, CT</li>
+          <li>
+            <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+          </li>
+          <li>
+            <a href="https://www.linkedin.com/in/scotty-peterson/">linkedin.com/in/scotty-peterson</a>
+          </li>
+          <li>
+            <a href="https://github.com/Scottsdaaale">github.com/Scottsdaaale</a>
+          </li>
+        </ul>
       </div>
+
+      <a
+        href="/scotty-peterson-resume.pdf"
+        download="Scotty Peterson - Resume.pdf"
+        onClick={trackDownloadResume}
+        className={styles.download}
+      >
+        Download PDF
+      </a>
+
+      <p className={styles.summary}>
+        Lifecycle marketing engineer who designs and ships the technical systems behind marketing automation programs.
+        End-to-end ownership of lead capture, CRM integration, email automation, post-purchase nurture sequences, and
+        webinar registration infrastructure. Connects marketing platforms, CRMs, payment systems, and scheduling tools
+        into automated customer journeys that run without manual intervention. Leans heavily on AI-assisted development
+        to ship at the pace of a small engineering team.
+      </p>
+
+      <dl className={styles.metrics}>
+        {metrics.map((item) => (
+          <div key={item.label}>
+            <dt>{item.label}</dt>
+            <dd>{item.metric}</dd>
+          </div>
+        ))}
+      </dl>
+
+      <section>
+        <h2>Experience</h2>
+        {experiences.map((job) => (
+          <article key={job.company} className={styles.job}>
+            <div className={styles.when}>
+              <p>{job.duration}</p>
+              <p>{job.location}</p>
+              <p>{job.type}</p>
+            </div>
+            <div>
+              <h3>{job.title}</h3>
+              <p className={styles.company}>{job.company}</p>
+              <p className={styles.about}>{job.description}</p>
+              {job.groups.map((group) => (
+                <div key={group.label} className={styles.group}>
+                  <h4>{group.label}</h4>
+                  <ul>
+                    {group.items.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </article>
+        ))}
+      </section>
+
+      <section>
+        <h2>Projects</h2>
+        <div className={styles.projects}>
+          {projects.map((project) => (
+            <article key={project.title}>
+              <h3>{project.title}</h3>
+              <p className={styles.date}>{project.date}</p>
+              <p>{project.description}</p>
+              <p className={styles.date}>{project.tech}</p>
+              {project.link && (
+                <p>
+                  <a href={`https://${project.link}`}>{project.link}</a>
+                </p>
+              )}
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section>
+        <h2>Skills</h2>
+        <dl className={styles.rows}>
+          {skillGroups.map((group) => (
+            <div key={group.label}>
+              <dt>{group.label}</dt>
+              <dd>{group.skills}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <section>
+        <h2>Education</h2>
+        <dl className={styles.rows}>
+          {education.map((school) => (
+            <div key={school.institution}>
+              <dt>
+                {school.institution}
+                <span>{school.duration}</span>
+              </dt>
+              <dd>
+                {school.degree}
+                <span>{school.description}</span>
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </section>
     </div>
   );
 }

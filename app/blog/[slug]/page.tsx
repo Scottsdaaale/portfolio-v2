@@ -1,7 +1,7 @@
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getBlogPost, getBlogPosts } from "@/lib/blog";
-import { Navigation } from "@/components/navigation";
+import { Site } from "@/components/site";
 import { BlogPostContent } from "@/components/blog-post-content";
 
 interface BlogPostPageProps {
@@ -39,9 +39,11 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
       authors: ["Scotty Peterson"],
       tags: post.tags,
       url: `/blog/${post.slug}`,
+      images: ["/share-image.png"],
     },
     twitter: {
       card: "summary_large_image",
+      images: ["/share-image.png"],
       title: post.title,
       description: post.description,
     },
@@ -58,6 +60,10 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   if (!post) {
     notFound();
   }
+
+  const posts = await getBlogPosts();
+  const index = posts.findIndex((other) => other.slug === slug);
+  const more = [posts[index - 1], posts[index + 1]].filter((other) => !!other);
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -89,18 +95,18 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <div className="min-h-screen">
-        <Navigation />
-        <BlogPostContent 
+      <Site>
+        <BlogPostContent
           title={post.title}
           description={post.description}
           publishedAt={post.publishedAt}
           readingTime={post.readingTime}
-          tags={post.tags}
+          topic={post.topic}
+          more={more.map(({ slug, title }) => ({ slug, title }))}
         >
           <post.content />
         </BlogPostContent>
-      </div>
+      </Site>
     </>
   );
-} 
+}

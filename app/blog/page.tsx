@@ -1,6 +1,6 @@
 import { Metadata } from "next";
 import { getBlogPosts } from "@/lib/blog";
-import { Navigation } from "@/components/navigation";
+import { Site } from "@/components/site";
 import { BlogContent } from "@/components/blog-content";
 
 export const metadata: Metadata = {
@@ -26,9 +26,11 @@ export const metadata: Metadata = {
     description: "My thoughts on development, tech, nature, music, and whatever else I'm obsessing over at the moment.",
     type: "website",
     url: "/blog",
+    images: ["/share-image.png"],
   },
   twitter: {
     card: "summary_large_image",
+    images: ["/share-image.png"],
     title: "Blog - Scotty Peterson | Developer, Hiker, Musician & More",
     description: "My thoughts on development, tech, nature, music, and whatever else catches my interest.",
   },
@@ -43,17 +45,15 @@ export default async function BlogPage() {
   // Transform posts to remove the content function for client component
   const postsData = posts.map(post => ({
     slug: post.slug,
+    topic: post.topic,
     title: post.title,
     description: post.description,
     publishedAt: post.publishedAt,
-    tags: post.tags,
-    readingTime: post.readingTime,
   }));
 
   return (
-    <div className="min-h-screen">
-      <Navigation />
+    <Site>
       <BlogContent posts={postsData} />
-    </div>
+    </Site>
   );
-} 
+}

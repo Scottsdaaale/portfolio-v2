@@ -1,19 +1,12 @@
 import type { Metadata } from "next";
-import { Fraunces, Instrument_Sans, JetBrains_Mono } from "next/font/google";
+import { JetBrains_Mono, Outfit } from "next/font/google";
 import "./globals.css";
-import { ThemeProvider } from "next-themes";
 import { GoogleAnalytics } from "@/components/analytics";
 
-const fraunces = Fraunces({
+const outfit = Outfit({
   subsets: ["latin"],
-  variable: "--font-fraunces",
-  style: ["normal", "italic"],
-  axes: ["opsz"],
-});
-
-const instrumentSans = Instrument_Sans({
-  subsets: ["latin"],
-  variable: "--font-instrument-sans",
+  weight: ["300", "400", "500"],
+  variable: "--font-outfit",
 });
 
 const jetbrainsMono = JetBrains_Mono({
@@ -61,7 +54,7 @@ export const metadata: Metadata = {
     type: 'website',
     images: [
       {
-        url: '/og-image.png',
+        url: '/share-image.png',
         width: 1200,
         height: 630,
         alt: 'Scotty Peterson - Marketing Technologist',
@@ -72,7 +65,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: "Scotty Peterson - Marketing Technologist",
     description: "Marketing technologist building lifecycle automation, integrations, and GTM tooling with Python, Next.js, and AWS.",
-    images: ['/og-image.png'],
+    images: ['/share-image.png'],
     creator: '@scottpeterson_dev',
   },
   robots: {
@@ -100,9 +93,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className="dark">
       <head>
-        <link rel="canonical" href="https://www.scottypeterson.net" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -143,17 +135,10 @@ export default function RootLayout({
         />
       </head>
       <body
-        className={`${fraunces.variable} ${instrumentSans.variable} ${jetbrainsMono.variable} font-sans antialiased`}
+        className={`${outfit.variable} ${jetbrainsMono.variable} font-sans antialiased`}
       >
         <GoogleAnalytics />
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="system"
-          enableSystem
-          disableTransitionOnChange
-        >
-          {children}
-        </ThemeProvider>
+        {children}
       </body>
     </html>
   );

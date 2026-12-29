@@ -14,10 +14,6 @@ export default function LifecycleMarketingProgramFromScratch() {
       </p>
 
       <p>
-        When I started at my role, I came in as a web developer. Over the next year and half, 
-      </p>
-
-      <p>
         This post is about what I built and how I built it. If you're working in lifecycle 
         marketing or you're the technical person at a small company who's been handed the 
         marketing problem because nobody else can do it, hopefully some of this is useful.

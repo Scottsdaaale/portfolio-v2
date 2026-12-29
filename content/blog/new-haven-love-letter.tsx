@@ -148,9 +148,9 @@ export default function NewHavenLoveLetter() {
         overlook it. Keeps the rent reasonable and the hiking trails uncrowded.
       </p>
 
-      <hr style={{ margin: '2rem 0', border: 'none', borderTop: '1px solid #e0e0e0' }} />
+      <hr />
 
-      <p style={{ fontSize: '0.9rem', color: '#666' }}>
+      <p>
         <strong>Sources:</strong> Population and income data from <a href="https://datausa.io/profile/geo/new-haven-ct/" target="_blank" rel="noopener noreferrer">U.S. Census Bureau 2023 estimates</a>; 
         Walk Score data from <a href="https://www.walkscore.com/CT/New_Haven" target="_blank" rel="noopener noreferrer">walkscore.com</a>; 
         cost of living comparisons from <a href="https://www.numbeo.com/cost-of-living/in/New-Haven" target="_blank" rel="noopener noreferrer">Numbeo.com</a>; 

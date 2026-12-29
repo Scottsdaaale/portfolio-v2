@@ -1,4 +1,5 @@
 import { ComponentType } from 'react';
+import type { Topic } from '@/lib/topics';
 import WelcomeToBlog from '@/content/blog/welcome-to-my-blog';
 import AIImpostorSyndrome from '@/content/blog/ai-imposter-syndrome';
 import WhyRLCSRocks from '@/content/blog/why-rlcs-rocks';
@@ -16,6 +17,7 @@ import IBuiltABotThatReviewsMySavedReels from '@/content/blog/i-built-a-bot-that
 
 export interface BlogPost {
   slug: string;
+  topic: Topic;
   title: string;
   description: string;
   publishedAt: string;
@@ -30,6 +32,7 @@ export interface BlogPost {
 const blogPosts: BlogPost[] = [
   {
     slug: 'how-i-kept-1900-webinar-registrations-from-wrecking-our-crm',
+    topic: 'marketing',
     title: 'How I Kept 1,900 Webinar Registrations From Wrecking Our CRM',
     description:
       'The CRM dedup and fuzzy company-matching system behind 7 webinars and 1,900+ registrations, and why that unglamorous engineering is the real lifecycle marketing job.',
@@ -49,6 +52,7 @@ const blogPosts: BlogPost[] = [
   },
   {
     slug: 'how-to-build-a-job-hunt-system-with-claude-code',
+    topic: 'ai',
     title: 'How to Build a Job Hunt System with Claude Code',
     description:
       'The follow-up to my job search automation post, written so non-technical readers can actually build one: the repo structure, the CLAUDE.md that holds the scoring rubric, the public ATS APIs that replace scraping, and a month of real usage data, run times, token costs, and which model to actually run it on.',
@@ -60,6 +64,7 @@ const blogPosts: BlogPost[] = [
   },
   {
     slug: 'job-hunting-is-a-funnel-problem',
+    topic: 'ai',
     title: 'Job Hunting Is a Funnel Problem, So I Automated It',
     description:
       'I built an AI agent that checks 98 company job boards every morning, scores new roles against my resume with a rubric that is not allowed to flatter me, and writes me a digest before I wake up. How it works, and which parts I kept human.',
@@ -71,6 +76,7 @@ const blogPosts: BlogPost[] = [
   },
   {
     slug: 'lifecycle-marketing-program-from-scratch',
+    topic: 'marketing',
     title: 'How I Built a Lifecycle Marketing Program from Scratch',
     description:
       'Building a one-person marketing tech function: how I designed and shipped lifecycle infrastructure that manages 100,000 subscribers, routes leads across systems, and runs 187 campaigns without manual intervention.',
@@ -82,6 +88,7 @@ const blogPosts: BlogPost[] = [
   },
   {
     slug: 'i-built-a-bot-that-reviews-my-saved-reels',
+    topic: 'ai',
     title: 'I Built a Bot That Reviews the Reels I Save and Never Watch',
     description:
       'Every night, watch-later transcribes my saved reels, has Claude Code fact-check each tip against my PC, and posts a verdict. Read-only, free, open source.',
@@ -93,6 +100,7 @@ const blogPosts: BlogPost[] = [
   },
   {
     slug: 'leetcode-interviews-are-pointless',
+    topic: 'life',
     title: 'Why LeetCode Interviews Are Broken in the Age of AI',
     description:
       'How AI tools exposed the fundamental flaws in algorithm-based hiring, and why companies clinging to coding puzzles are missing the best developers.',
@@ -104,6 +112,7 @@ const blogPosts: BlogPost[] = [
   },
   {
     slug: 'google-dark-patterns-2fa-ecosystem-trap',
+    topic: 'life',
     title:
       'The Google Ecosystem Trap: How 2FA Becomes a Gateway to Data Harvesting',
     description:
@@ -125,6 +134,7 @@ const blogPosts: BlogPost[] = [
   },
   {
     slug: 'building-healthcare-compliance-software',
+    topic: 'marketing',
     title: 'Building Healthcare Compliance Software: Lessons from the Trenches',
     description:
       "How I learned to navigate HIPAA complexities while building enterprise healthcare platforms, and why the market is exploding beyond anyone's expectations.",
@@ -145,6 +155,7 @@ const blogPosts: BlogPost[] = [
   },
   {
     slug: 'my-experience-programming-with-adhd',
+    topic: 'life',
     title: 'My Experience Programming with ADHD',
     description:
       'An honest look at how ADHD affects my programming journey, the challenges, the unexpected advantages, and the strategies that actually work. For fellow neurodivergent developers who might be struggling.',
@@ -164,6 +175,7 @@ const blogPosts: BlogPost[] = [
   },
   {
     slug: 'email-coding-best-practices-for-client-compatibility',
+    topic: 'marketing',
     title: 'Email Coding Best Practices for Client Compatibility',
     description:
       'A comprehensive guide to building email templates that work across all major email clients. Learn the tricks, workarounds, and testing strategies that actually work in production.',
@@ -183,6 +195,7 @@ const blogPosts: BlogPost[] = [
   },
   {
     slug: 'why-new-haven-is-op',
+    topic: 'life',
     title: 'Why New Haven is OP',
     description:
       "New Haven is way better than most people think. From Westville's walkability to West Rock hiking trails, plus a surprisingly great food scene that nobody talks about.",
@@ -202,6 +215,7 @@ const blogPosts: BlogPost[] = [
   },
   {
     slug: 'why-rlcs-rocks',
+    topic: 'life',
     title:
       "Why RLCS is the Best Esport You're Probably Not Watching (But Should Be)",
     description:
@@ -214,6 +228,7 @@ const blogPosts: BlogPost[] = [
   },
   {
     slug: 'ai-imposter-syndrome',
+    topic: 'life',
     title:
       "Imposter Syndrome in the Age of AI: I Use Cursor and I Don't Feel Bad About It",
     description:
@@ -232,6 +247,7 @@ const blogPosts: BlogPost[] = [
   },
   {
     slug: 'welcome-to-my-blog',
+    topic: 'life',
     title: 'Welcome to My Corner of the Internet!',
     description:
       "An honest introduction to what this blog is really about: development, hiking, music, plants, video games, and whatever else I'm obsessing over. Fair warning: this isn't your typical professional dev blog.",
@@ -278,6 +294,7 @@ export function createBlogPost(
   publishedAt: string,
   content: ComponentType,
   options: {
+    topic?: Topic;
     updatedAt?: string;
     tags?: string[];
     readingTime?: number;
@@ -290,7 +307,8 @@ export function createBlogPost(
     description,
     publishedAt,
     content,
-    readingTime: options.readingTime || 5,
     ...options,
+    topic: options.topic ?? 'life',
+    readingTime: options.readingTime || 5,
   };
 } 

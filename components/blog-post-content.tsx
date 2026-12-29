@@ -1,168 +1,128 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowLeft, ArrowUpRight, Check } from "lucide-react";
-import { formatDate } from "@/lib/utils";
-import { motion } from "framer-motion";
-import { ReactNode, useState } from "react";
 import { usePathname } from "next/navigation";
-import { BlogContactForm } from "@/components/blog-contact-form";
+import { type ReactNode, useEffect, useRef, useState } from "react";
+import { formatDate } from "@/lib/utils";
+import { TOPICS, type Topic } from "@/lib/topics";
+import styles from "./blog.module.css";
 
 interface BlogPostContentProps {
   title: string;
   description: string;
   publishedAt: string;
   readingTime: number;
-  tags?: string[];
+  topic: Topic;
+  more: { slug: string; title: string }[];
   children: ReactNode;
 }
 
-const fadeUp = {
-  initial: { opacity: 0, y: 20 },
-  animate: { opacity: 1, y: 0 },
-};
+interface Part {
+  id: string;
+  text: string;
+}
+
+const slugify = (text: string) =>
+  text
+    .toLowerCase()
+    .replace(/['’]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
 
 export function BlogPostContent({
   title,
   description,
   publishedAt,
   readingTime,
-  tags,
+  topic,
+  more,
   children,
 }: BlogPostContentProps) {
   const pathname = usePathname();
+  const body = useRef<HTMLDivElement>(null);
   const [copied, setCopied] = useState(false);
+  const [parts, setParts] = useState<Part[]>([]);
+  const [reached, setReached] = useState(-1);
 
-  const handleShare = async () => {
-    const url = `${window.location.origin}${pathname}`;
-    const shareData = {
-      title: title,
-      text: description,
-      url: url,
+  // Posts are plain components, so the list of parts is read from their headings.
+  useEffect(() => {
+    const headings = [...(body.current?.querySelectorAll<HTMLElement>("h2, h3") ?? [])];
+    headings.forEach((heading) => (heading.id ||= slugify(heading.textContent ?? "")));
+    setParts(headings.map(({ id, textContent }) => ({ id, text: textContent ?? "" })));
+
+    const update = () => {
+      const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+      const passed = headings.filter((heading) => heading.getBoundingClientRect().top < window.innerHeight * 0.4);
+      setReached(atEnd ? headings.length - 1 : passed.length - 1);
     };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, []);
 
+  const share = async () => {
+    const url = `${window.location.origin}${pathname}`;
     try {
       if (navigator.share) {
-        await navigator.share(shareData);
-      } else {
-        await navigator.clipboard.writeText(url);
-        setCopied(true);
-        setTimeout(() => setCopied(false), 2000);
+        await navigator.share({ title, text: description, url });
+        return;
       }
-    } catch (error) {
-      console.error("Could not share this post:", error);
-      try {
-        await navigator.clipboard.writeText(url);
-        setCopied(true);
-        setTimeout(() => setCopied(false), 2000);
-      } catch (clipboardError) {
-        console.error("Clipboard access failed:", clipboardError);
-      }
+      await navigator.clipboard.writeText(url);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // They closed the share menu, or the browser blocked the clipboard.
     }
   };
 
   return (
-    <article className="pt-24 px-6 md:px-12 pb-24">
-      <div className="max-w-6xl mx-auto">
-        {/* Folio strip */}
-        <motion.div
-          {...fadeUp}
-          transition={{ duration: 0.5 }}
-          className="flex items-center justify-between py-4 border-t border-border font-mono text-[0.65rem] uppercase tracking-[0.2em] text-muted-foreground mb-12"
-        >
-          <Link
-            href="/blog"
-            className="inline-flex items-center gap-2 hover:text-brand transition-colors"
-          >
-            <ArrowLeft className="h-3 w-3" />
-            <span>
-              <span className="text-brand mr-2">Blog</span>Back to index
-            </span>
-          </Link>
-          <button
-            onClick={handleShare}
-            className="inline-flex items-center gap-2 hover:text-brand transition-colors"
-          >
-            {copied ? (
-              <>
-                <Check className="h-3 w-3" />
-                Copied
-              </>
-            ) : (
-              <>
-                Share
-                <ArrowUpRight className="h-3 w-3" />
-              </>
-            )}
+    <article style={{ "--c": TOPICS[topic].color } as React.CSSProperties}>
+      <h1 className={`${styles.title} ${styles.postTitle}`}>{title}</h1>
+      <p className={styles.intro}>{description}</p>
+
+      <div className={styles.post}>
+        <aside className={styles.side}>
+          <p>
+            <time dateTime={publishedAt}>{formatDate(publishedAt)}</time>
+          </p>
+          <p>{readingTime} minute read</p>
+          <button type="button" onClick={share}>
+            {copied ? "Link copied" : "Share this post"}
           </button>
-        </motion.div>
-
-        {/* Title, lede, and body share one reading column */}
-        <div className="max-w-3xl mx-auto">
-          <header className="mb-12">
-            <motion.h1
-              {...fadeUp}
-              transition={{ duration: 0.7 }}
-              className="font-display text-[clamp(2rem,4.5vw,3.75rem)] leading-[1.05] tracking-tight text-balance"
-            >
-              {title}
-            </motion.h1>
-
-            <motion.div
-              {...fadeUp}
-              transition={{ duration: 0.7, delay: 0.1 }}
-              className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[0.65rem] uppercase tracking-[0.15em] text-muted-foreground"
-            >
-              <span>{formatDate(publishedAt)}</span>
-              <span className="text-border">·</span>
-              <span>{readingTime} min read</span>
-              {tags && tags.length > 0 && (
-                <>
-                  <span className="text-border">·</span>
-                  <span>{tags.join(" · ")}</span>
-                </>
-              )}
-            </motion.div>
-
-            <motion.p
-              {...fadeUp}
-              transition={{ duration: 0.7, delay: 0.15 }}
-              className="mt-6 text-lg md:text-xl text-muted-foreground leading-relaxed"
-            >
-              {description}
-            </motion.p>
-          </header>
-
-          <motion.div
-            {...fadeUp}
-            transition={{ duration: 0.7, delay: 0.25 }}
-            className="border-t border-border pt-10"
-          >
-            <div className="blog-content">{children}</div>
-          </motion.div>
+          <nav aria-label="Parts of this post" className={styles.parts}>
+            <ol>
+              {parts.map((part, i) => (
+                <li key={part.id} data-read={i <= reached || undefined}>
+                  <a href={`#${part.id}`} aria-current={i === reached || undefined}>
+                    {part.text}
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+        </aside>
+        <div ref={body} className={styles.body}>
+          {children}
         </div>
-
-        {/* Contact form */}
-        <BlogContactForm />
-
-        {/* Footer strip */}
-        <motion.footer
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="mt-20 pt-6 border-t border-border flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 font-mono text-[0.65rem] uppercase tracking-[0.2em] text-muted-foreground"
-        >
-          <span>Written by Scotty Peterson</span>
-          <Link
-            href="/blog"
-            className="inline-flex items-center gap-2 hover:text-brand transition-colors"
-          >
-            More posts
-            <ArrowUpRight className="h-3 w-3" />
-          </Link>
-        </motion.footer>
       </div>
+
+      <nav aria-label="More posts" className={styles.more}>
+        <h2>More writing</h2>
+        <ul>
+          {more.map((post) => (
+            <li key={post.slug}>
+              <Link href={`/blog/${post.slug}`}>{post.title}</Link>
+            </li>
+          ))}
+          <li>
+            <Link href="/blog">All posts</Link>
+          </li>
+        </ul>
+      </nav>
     </article>
   );
 }
