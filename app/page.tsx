@@ -1,11 +1,12 @@
-import Image from "next/image";
 import Link from "next/link";
+import { Name } from "@/components/home/name";
 import { Scene } from "@/components/home/scene";
 import { Automation } from "@/components/home/automation";
 import { Tools } from "@/components/home/tools";
 import { Chapter, Product, Site, Speed } from "@/components/home/work";
 import { AmpersandIcon, ShieldIcon } from "@/components/home/icons";
 import styles from "@/components/home/home.module.css";
+import { Shot } from "@/components/shot";
 import { ContactForm } from "@/components/contact-form";
 import { EMAIL, Navigation } from "@/components/navigation";
 import { getBlogPost } from "@/lib/blog";
@@ -42,10 +43,7 @@ export default async function Home() {
           <Navigation />
         </div>
         <div className={`${styles.wrap} ${styles.intro}`}>
-          <h1 className={styles.name}>
-            Scotty <br />
-            Peterson
-          </h1>
+          <Name className={styles.name} />
           <div className={styles.pitch}>
             <div>
               <p className={styles.claim}>I design and build lifecycle marketing programs, and the tools around them.</p>
@@ -116,11 +114,12 @@ export default async function Home() {
 
       <footer className={styles.footer}>
         <div className={`${styles.wrap} ${styles.contact}`}>
-          <Image
-            src="/scotty-peterson-headshot.jpg"
+          <Shot
+            name="scotty-peterson-headshot"
             alt="Scotty Peterson"
-            width={360}
+            width={460}
             height={460}
+            sizes="(min-width: 900px) 360px, 300px"
             className={styles.photo}
           />
           <div>

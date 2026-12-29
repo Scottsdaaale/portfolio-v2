@@ -21,6 +21,9 @@ const nextConfig: NextConfig = {
   // Image optimization
   images: {
     formats: ['image/webp', 'image/avif'],
+    // Same sizes as lib/image-sizes.json, which scripts/make-images.mjs uses
+    deviceSizes: [640, 828, 1080, 1440, 1920, 2800],
+    imageSizes: [384],
   },
 
   // 301 REDIRECTS - For content that moved or has replacements
@@ -110,6 +113,15 @@ const nextConfig: NextConfig = {
   // Optimize font file caching
   async headers() {
     return [
+      {
+        source: '/img/:path*',
+        headers: [
+          {
+            key: 'Cache-Control',
+            value: 'public, max-age=86400, stale-while-revalidate=2592000',
+          },
+        ],
+      },
       {
         source: '/_next/static/media/:path*',
         headers: [

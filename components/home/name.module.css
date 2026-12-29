@@ -1,0 +1,27 @@
+/* He sits behind the text, so the letters' strokes cover his edges. */
+.name { isolation: isolate; }
+.word { position: relative; display: inline-block; }
+.hole { position: absolute; z-index: -1; overflow: hidden; pointer-events: none; }
+.guy {
+  position: absolute;
+  left: var(--left);
+  top: var(--top);
+  width: var(--size);
+  height: auto;
+  overflow: visible;
+  shape-rendering: crispEdges;
+  animation: visit 3.6s both;
+}
+.waveIn { animation: wave 0.5s steps(1) infinite; }
+.waveOut { animation: wave 0.5s steps(1) -0.25s infinite; }
+.blink { opacity: 0; animation: blink 3.6s steps(1); }
+
+/* Moves in small jumps, like the pixel art it is. */
+@keyframes visit {
+  0% { transform: translateY(var(--down)); animation-timing-function: steps(6); }
+  9%, 90% { transform: none; }
+  90% { animation-timing-function: steps(6); }
+  100% { transform: translateY(var(--down)); }
+}
+@keyframes wave { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+@keyframes blink { 0%, 100% { opacity: 0; } 80% { opacity: 1; } 84% { opacity: 0; } }

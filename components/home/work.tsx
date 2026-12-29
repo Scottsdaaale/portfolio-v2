@@ -1,5 +1,5 @@
-import Image from "next/image";
 import type { ReactNode } from "react";
+import { Shot } from "@/components/shot";
 import { Emails } from "./emails";
 import styles from "./home.module.css";
 
@@ -31,16 +31,16 @@ export function Product() {
       <p className={styles.lede} style={{ marginTop: 0 }}>
         It keeps dental practices on top of licenses and compliance. <a href="https://mymedpath.com">Visit MyMedPath</a>
       </p>
-      <Image
-        src="/work/mymedpath-overview.webp"
+      <Shot
+        name="mymedpath-overview"
         alt="The MyMedPath manager dashboard for a sample dental center, with 56 of 82 requirements complete"
         width={2800}
         height={1440}
         sizes="(min-width: 1800px) 76vw, 92vw"
         className={`${styles.shot} ${styles.wideOnly}`}
       />
-      <Image
-        src="/work/mymedpath-overview-phone.webp"
+      <Shot
+        name="mymedpath-overview-phone"
         alt="The MyMedPath manager dashboard on a phone"
         width={1170}
         height={2325}
@@ -49,8 +49,8 @@ export function Product() {
       />
       <div className={styles.duo}>
         <figure className={styles.wideOnly}>
-          <Image
-            src="/work/mymedpath-team.webp"
+          <Shot
+            name="mymedpath-team"
             alt="A table of nine team members with their progress, next expiration, and overdue items"
             width={2800}
             height={2000}
@@ -60,16 +60,16 @@ export function Product() {
           <figcaption>Every team member&apos;s progress</figcaption>
         </figure>
         <figure>
-          <Image
-            src="/work/mymedpath-review.webp"
+          <Shot
+            name="mymedpath-review"
             alt="A certificate marked as met by the AI review, with its reasoning, waiting for a manager"
             width={2800}
             height={2000}
             sizes="(min-width: 1800px) 38vw, 46vw"
             className={`${styles.shot} ${styles.wideOnly}`}
           />
-          <Image
-            src="/work/mymedpath-review-phone.webp"
+          <Shot
+            name="mymedpath-review-phone"
             alt="A certificate marked as met by the AI review, on a phone"
             width={1170}
             height={2340}
@@ -142,8 +142,8 @@ export function Site() {
       </p>
       <div className={`${styles.duo} ${styles.site}`}>
         <figure>
-          <Image
-            src="/work/ytp-home.webp"
+          <Shot
+            name="ytp-home"
             alt="The YourTrainingProvider home page, with the headline Specialized Training for Human Services Professionals"
             width={1920}
             height={1050}
@@ -153,8 +153,8 @@ export function Site() {
           <figcaption>The home page</figcaption>
         </figure>
         <figure>
-          <Image
-            src="/work/ytp-article.webp"
+          <Shot
+            name="ytp-article"
             alt="An article page with a row of three matching trainings placed between its paragraphs"
             width={1920}
             height={1290}

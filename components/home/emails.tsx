@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import Image from "next/image";
+import { Shot } from "@/components/shot";
 import styles from "./home.module.css";
 
 const EMAILS = [
@@ -36,7 +36,7 @@ export function Emails() {
       <div ref={row} onScroll={onScroll} role="region" aria-label="Campaign emails" tabIndex={0} className={styles.emails}>
         {EMAILS.map(([file, name, alt]) => (
           <figure key={file}>
-            <Image src={`/work/${file}.webp`} alt={alt} width={900} height={1406} sizes="(min-width: 900px) 30vw, 82vw" />
+            <Shot name={file} alt={alt} width={900} height={1406} sizes="(min-width: 900px) 30vw, 82vw" />
             <figcaption>{name}</figcaption>
           </figure>
         ))}
