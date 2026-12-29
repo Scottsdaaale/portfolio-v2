@@ -14,8 +14,9 @@ const contactSchema = z.object({
   company: z.string().optional(),
   subject: z.string().min(5, "Subject must be at least 5 characters"),
   message: z.string().min(10, "Message must be at least 10 characters"),
-  // Honeypot: hidden from people, bots tend to fill it in
-  website: z.string().optional(),
+  // Honeypot: hidden from people, bots tend to fill it in. The name must not be something browsers autofill,
+  // such as "website", or real messages get thrown away.
+  leaveEmpty: z.string().optional(),
 });
 
 type ContactForm = z.infer<typeof contactSchema>;
@@ -45,7 +46,7 @@ export function ContactForm({ title, children }: { title: string; children: Reac
         formData.append("company", data.company || "");
         formData.append("subject", data.subject);
         formData.append("message", data.message);
-        formData.append("website", data.website || "");
+        formData.append("leaveEmpty", data.leaveEmpty || "");
 
         const result = await submitContactForm(formData);
 
@@ -97,8 +98,16 @@ export function ContactForm({ title, children }: { title: string; children: Reac
 
       <form onSubmit={handleSubmit(onSubmit)} noValidate className={styles.form}>
         <div aria-hidden="true" className={styles.trap}>
-          <label htmlFor="website">Website</label>
-          <input id="website" type="text" tabIndex={-1} autoComplete="off" {...register("website")} />
+          <label htmlFor="leave-empty">Leave this empty</label>
+          <input
+            id="leave-empty"
+            type="text"
+            tabIndex={-1}
+            autoComplete="off"
+            data-1p-ignore
+            data-lpignore="true"
+            {...register("leaveEmpty")}
+          />
         </div>
         <div className={styles.two}>
           <div>

@@ -69,7 +69,7 @@ const SUCCESS_MESSAGE = "Message sent successfully! I'll get back to you soon.";
 export async function submitContactForm(formData: FormData) {
   try {
     // Honeypot: real visitors never see this field. Pretend it worked.
-    const honeypot = formData.get("website");
+    const honeypot = formData.get("leaveEmpty");
     if (typeof honeypot === "string" && honeypot.trim() !== "") {
       return { success: true, message: SUCCESS_MESSAGE };
     }
