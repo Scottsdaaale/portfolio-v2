@@ -86,20 +86,7 @@ export default function IPutMyCatOnBothOfMyTvs() {
       <h3>Make One of Your Own Pet</h3>
 
       <p>
-        You don&apos;t need two TVs or a server for this. If I were starting over, I&apos;d go in this order:
-      </p>
-
-      <ul>
-        <li><strong>Take photos.</strong> Get the front, both sides, and the way your pet sits. At this size, the markings do most of the work of making it look like your pet.</li>
-        <li><strong>Get one good drawing.</strong> I used <a href="https://claude.com/claude-code" target="_blank" rel="noopener noreferrer">Claude Code</a>. Ask for a small pixel art version drawn in code, compare it to your photos, and keep correcting it. This takes the most patience.</li>
-        <li><strong>Write down what your pet really does.</strong> Miso hides in the tree and sits in boxes, so pixel Miso does too. Turn each habit into one short animation.</li>
-        <li><strong>Build one room as a web page.</strong> A web page runs on a phone, a computer, and anything else with a browser, so you only make it once.</li>
-        <li><strong>Add one thing to do.</strong> Petting is enough. A heart floats up and it already feels like a game.</li>
-        <li><strong>Share the save last.</strong> That&apos;s when you need a server, so your pet is the same one on every screen.</li>
-      </ul>
-
-      <p>
-        Stop after any of those steps and you still have a pixel version of your pet, which is the good part.
+        You don&apos;t need two TVs or a server for this. I wrote a separate guide, <a href="/blog/how-to-make-a-pixel-version-of-your-pet">How to Make a Pixel Version of Your Pet</a>, with a free starter page and the prompts to paste in.
       </p>
 
       <h3>Was It Worth It?</h3>

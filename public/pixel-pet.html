@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Pixel pet</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #1b1518; overflow: hidden; }
+  button { display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: pointer; touch-action: manipulation; }
+  button:focus-visible { outline: 4px solid #fff; outline-offset: -6px; }
+  canvas { display: block; width: 100%; height: 100%; image-rendering: pixelated; }
+</style>
+</head>
+<body>
+<button id="room"><canvas id="screen"></canvas></button>
+
+<script>
+// ---------------------------------------------------------------
+// 1. YOUR PET. Change these to match your own.
+// ---------------------------------------------------------------
+const NAME = "Miso";
+
+// Every letter in the drawings below is one of these colors. A dot is see-through.
+const COLORS = {
+  O: "#2E1E28",  // outline
+  H: "#CFA874",  // light fur on the ears
+  L: "#AD8459",  // light fur
+  B: "#8C6446",  // darker fur
+  S: "#664652",  // shadow
+  T: "#4B3241",  // stripes
+  C: "#F1E4CC",  // cream
+  c: "#CDBBB6",  // cream in shadow
+  P: "#E9A0A0",  // inside the ears
+  N: "#E27D8B",  // nose
+  E: "#2A1B2B",  // eyes
+  W: "#FFFFFF",  // shine in the eyes
+  K: "#F0A0A8",  // cheeks
+  w: "#BCAE9C",  // whiskers
+  m: "#6E3F4A",  // mouth
+};
+
+// Each drawing is a list of rows. Each letter is one pixel.
+const SIT = [
+  ".....OO................OO..........",
+  "....OHLO..............OLHO.........",
+  "....OPLLO............OLLPO.........",
+  "....OPPLLO.OOOOOOOO.OLLPPO.........",
+  "....OPPLLLOLLLLLLLLOLLLPPO.........",
+  "...OLPLLLLLTLTLLTLTLLLLLPLO........",
+  "...OLLLLLLLTLTLLTLTLLLLLLLO........",
+  "...OLLLLLLLLLLLLLLLLLLLLLLO........",
+  "...OBLLLLWEELLLLLLWEELLLLBO........",
+  "...OTTLLLEEELLLLLLEEELLLTTO........",
+  "...OBLLLLEEELLLLLLEEELLLLBO........",
+  ".wwOTTLKKLLCCNNNNCCLLKKLTTOww......",
+  "...OBBLLLLLCCCNNCCCLLLLLBBO........",
+  ".wwwOBBLLLLCCmCCmCCLLLLBBOwww......",
+  ".....OSBBBBCCCmmCCCBBBBSO..........",
+  "......OOSSBBBBBBBBBBSSOO...........",
+  ".......OSBBBCCCCCCBBBSO............",
+  "......OSBBBCCCCCCCCBBBSO........OO.",
+  "......OSTTBCCCCCCCCBTTSO.......OBLO",
+  ".....OSBBBBCCCCCCCCBBBBSO......OTBO",
+  ".....OSTTBBCCCCCCCCBBTTSO......OBBO",
+  ".....OSBBBSLLLSSLLLSBBBSO......OTBO",
+  "....OSTTBBSLLLSSLLLSBBTTSOOOOOOBBO.",
+  "....OSSBBBSLLLSSLLLSBBBSSOBTBBTBO..",
+  "....OSSSBBSCCCSSCCCSBBSSSOBBBBBO...",
+  ".....OOOOOOOOOOOOOOOOOOOOOOOOOO....",
+];
+
+const BLINK = [
+  ".....OO................OO..........",
+  "....OHLO..............OLHO.........",
+  "....OPLLO............OLLPO.........",
+  "....OPPLLO.OOOOOOOO.OLLPPO.........",
+  "....OPPLLLOLLLLLLLLOLLLPPO.........",
+  "...OLPLLLLLTLTLLTLTLLLLLPLO........",
+  "...OLLLLLLLTLTLLTLTLLLLLLLO........",
+  "...OLLLLLLLLLLLLLLLLLLLLLLO........",
+  "...OBLLLLLLLLLLLLLLLLLLLLBO........",
+  "...OTTLLLOOOLLLLLLOOOLLLTTO........",
+  "...OBLLLLLLLLLLLLLLLLLLLLBO........",
+  ".wwOTTLKKLLCCNNNNCCLLKKLTTOww......",
+  "...OBBLLLLLCCCNNCCCLLLLLBBO........",
+  ".wwwOBBLLLLCCmCCmCCLLLLBBOwww......",
+  ".....OSBBBBCCCmmCCCBBBBSO..........",
+  "......OOSSBBBBBBBBBBSSOO...........",
+  ".......OSBBBCCCCCCBBBSO............",
+  "......OSBBBCCCCCCCCBBBSO........OO.",
+  "......OSTTBCCCCCCCCBTTSO.......OBLO",
+  ".....OSBBBBCCCCCCCCBBBBSO......OTBO",
+  ".....OSTTBBCCCCCCCCBBTTSO......OBBO",
+  ".....OSBBBSLLLSSLLLSBBBSO......OTBO",
+  "....OSTTBBSLLLSSLLLSBBTTSOOOOOOBBO.",
+  "....OSSBBBSLLLSSLLLSBBBSSOBTBBTBO..",
+  "....OSSSBBSCCCSSCCCSBBSSSOBBBBBO...",
+  ".....OOOOOOOOOOOOOOOOOOOOOOOOOO....",
+];
+
+const HAPPY = [
+  ".....OO................OO..........",
+  "....OHLO..............OLHO.........",
+  "....OPLLO............OLLPO.........",
+  "....OPPLLO.OOOOOOOO.OLLPPO.........",
+  "....OPPLLLOLLLLLLLLOLLLPPO.........",
+  "...OLPLLLLLTLTLLTLTLLLLLPLO........",
+  "...OLLLLLLLTLTLLTLTLLLLLLLO........",
+  "...OLLLLLLLLLLLLLLLLLLLLLLO........",
+  "...OBLLLLLOLLLLLLLLOLLLLLBO........",
+  "...OTTLLLOLOLLLLLLOLOLLLTTO........",
+  "...OBLLLOLLLOLLLLOLLLOLLLBO........",
+  ".wwOTTLKKLLCCNNNNCCLLKKLTTOww......",
+  "...OBBLLLLLCCCNNCCCLLLLLBBO........",
+  ".wwwOBBLLLLCCmCCmCCLLLLBBOwww......",
+  ".....OSBBBBCCCmmCCCBBBBSO..........",
+  "......OOSSBBBBBBBBBBSSOO...........",
+  ".......OSBBBCCCCCCBBBSO............",
+  "......OSBBBCCCCCCCCBBBSO........OO.",
+  "......OSTTBCCCCCCCCBTTSO.......OBLO",
+  ".....OSBBBBCCCCCCCCBBBBSO......OTBO",
+  ".....OSTTBBCCCCCCCCBBTTSO......OBBO",
+  ".....OSBBBSLLLSSLLLSBBBSO......OTBO",
+  "....OSTTBBSLLLSSLLLSBBTTSOOOOOOBBO.",
+  "....OSSBBBSLLLSSLLLSBBBSSOBTBBTBO..",
+  "....OSSSBBSCCCSSCCCSBBSSSOBBBBBO...",
+  ".....OOOOOOOOOOOOOOOOOOOOOOOOOO....",
+];
+
+const NAP = [
+  ".....OO................OO.....",
+  "....OHLO..............OLHO....",
+  "....OPLLO............OLLPO....",
+  "....OPPLLO.OOOOOOOO.OLLPPO....",
+  "....OPPLLLOLLLLLLLLOLLLPPO....",
+  "...OLPLLLLLTLTLLTLTLLLLLPLO...",
+  "...OLLLLLLLTLTLLTLTLLLLLLLO...",
+  "...OLLLLLLLLLLLLLLLLLLLLLLO...",
+  "...OBLLLLLLLLLLLLLLLLLLLLBO...",
+  "...OTTLLLOOOLLLLLLOOOLLLTTO...",
+  "...OBLLLLLLLLLLLLLLLLLLLLBO...",
+  ".wwOTTLKKLLCCNNNNCCLLKKLTTOww.",
+  "...OBBLLLLLCCCNNCCCLLLLLBBO...",
+  ".wwwOBBLLLLCCmCCmCCLLLLBBOwww.",
+  ".....OSBBBBCCCmmCCCBBBBSO.....",
+  "..OOSBBBBBBBBBBBBBBBBBBBBSOO..",
+  ".OSLLLLBBBBBBBBBBBBBBBBLLLLSO.",
+  "OSBTTBBBBBBBBBBBBBBBBBBBTTBBSO",
+  "OSBBBBTTBBBBBBBBBBBBBBTTBBBBSO",
+  "OSSBBBBBBBBBBBBOOOOOOOOOOOOOSO",
+  ".OOOOOOOOOOOOOOBTBBTBBTBBTBLO.",
+  "...............OOOOOOOOOOOOO..",
+];
+
+// Four steps, played in a loop. These face left. The page flips them to walk right.
+const WALK = [
+  [
+    "......OO....OO..............OOO.",
+    ".....OPLO..OLHO............OBLLO",
+    ".....OPPLOOLPPO............OTBOO",
+    "....OLPPLLLLPPLO..........OBBO..",
+    "...OLLLLLTLTLLLO..........OTBO..",
+    "..OLLLLLLTLTLLLLO........OBBO...",
+    ".OLLLLLLLLLLLLLLO........OTBO...",
+    "OLLLWEELLLLLLLLLO.......OBBO....",
+    "OLLLEEELLLLLTTLLOOOOOOOOOOBO....",
+    "NCLLEEELLLLLLLLLOTTLLLTTLLOO....",
+    "NCCLLKKLLLLLTTLLOLLLLLLLLLLLO...",
+    "OmCCCLLLLLLLLLLOLLLLLLLLLLLLO...",
+    ".OCCCCLLLLLLLLOTTBBBTTBBBBBBO...",
+    "..OOCCCCLLLLLOBBBBBBBBBBBBBBO...",
+    "....OOOOOOOOOBBBBBBBBBBBBBBSO...",
+    "......OBBOSSSSSSSSSSSSOBBOSO....",
+    "......OBBOOOOSSOOOOOOOOBBOSO....",
+    "......OBBO..OSSO......OBBOSO....",
+    "......OBBO..OSSO......OBBOSO....",
+    "......OBBO..OSSO......OBBOSO....",
+    "......OCCO..OccO......OCCOcO....",
+    "......OOOO..OOOO......OOOOOO....",
+  ],
+  [
+    "......OO....OO..............OOO.",
+    ".....OPLO..OLHO............OBLLO",
+    ".....OPPLOOLPPO............OTBOO",
+    "....OLPPLLLLPPLO..........OBBO..",
+    "...OLLLLLTLTLLLO..........OTBO..",
+    "..OLLLLLLTLTLLLLO........OBBO...",
+    ".OLLLLLLLLLLLLLLO........OTBO...",
+    "OLLLWEELLLLLLLLLO.......OBBO....",
+    "OLLLEEELLLLLTTLLOOOOOOOOOOBO....",
+    "NCLLEEELLLLLLLLLOTTLLLTTLLOO....",
+    "NCCLLKKLLLLLTTLLOLLLLLLLLLLLO...",
+    "OmCCCLLLLLLLLLLOLLLLLLLLLLLLO...",
+    ".OCCCCLLLLLLLLOTTBBBTTBBBBBBO...",
+    "..OOCCCCLLLLLOBBBBBBBBBBBBBBO...",
+    "....OOOOOOOOOBBBBBBBBBBBBBBSO...",
+    "......OOBBOSSSSSSSSSSOBBOSSSO...",
+    ".......OBBOOSSOOOOOOOOBBOOSSO...",
+    ".......OBBOOSSO......OBBOOSSO...",
+    ".......OBBOOSSO......OBBOOSSO...",
+    ".......OCCOOSSO......OBBOOccO...",
+    ".......OOOOOccO......OCCOOOOO...",
+    "...........OOOO......OOOO.......",
+  ],
+  [
+    "......OO....OO..............OOO.",
+    ".....OPLO..OLHO............OBLLO",
+    ".....OPPLOOLPPO............OTBOO",
+    "....OLPPLLLLPPLO..........OBBO..",
+    "...OLLLLLTLTLLLO..........OTBO..",
+    "..OLLLLLLTLTLLLLO........OBBO...",
+    ".OLLLLLLLLLLLLLLO........OTBO...",
+    "OLLLWEELLLLLLLLLO.......OBBO....",
+    "OLLLEEELLLLLTTLLOOOOOOOOOOBO....",
+    "NCLLEEELLLLLLLLLOTTLLLTTLLOO....",
+    "NCCLLKKLLLLLTTLLOLLLLLLLLLLLO...",
+    "OmCCCLLLLLLLLLLOLLLLLLLLLLLLO...",
+    ".OCCCCLLLLLLLLOTTBBBTTBBBBBBO...",
+    "..OOCCCCLLLLLOBBBBBBBBBBBBBBO...",
+    "....OOOOOOOOOBBBBBBBBBBBBBBSO...",
+    "......OSOBBOSSSSSSSSOBBOSSSSSO..",
+    ".......OOBBOSOOOOOOOOBBOOOOSSO..",
+    "........OBBOSO......OBBO..OSSO..",
+    "........OBBOSO......OBBO..OSSO..",
+    "........OBBOSO......OBBO..OSSO..",
+    "........OCCOcO......OCCO..OccO..",
+    "........OOOOOO......OOOO..OOOO..",
+  ],
+  [
+    "......OO....OO..............OOO.",
+    ".....OPLO..OLHO............OBLLO",
+    ".....OPPLOOLPPO............OTBOO",
+    "....OLPPLLLLPPLO..........OBBO..",
+    "...OLLLLLTLTLLLO..........OTBO..",
+    "..OLLLLLLTLTLLLLO........OBBO...",
+    ".OLLLLLLLLLLLLLLO........OTBO...",
+    "OLLLWEELLLLLLLLLO.......OBBO....",
+    "OLLLEEELLLLLTTLLOOOOOOOOOOBO....",
+    "NCLLEEELLLLLLLLLOTTLLLTTLLOO....",
+    "NCCLLKKLLLLLTTLLOLLLLLLLLLLLO...",
+    "OmCCCLLLLLLLLLLOLLLLLLLLLLLLO...",
+    ".OCCCCLLLLLLLLOTTBBBTTBBBBBBO...",
+    "..OOCCCCLLLLLOBBBBBBBBBBBBBBO...",
+    "....OOOOOOOOOBBBBBBBBBBBBBBSO...",
+    "......OOBBOSSSSSSSSSSOBBOSSSO...",
+    ".......OBBOOSSOOOOOOOOBBOOSSO...",
+    ".......OBBOOSSO......OBBOOSSO...",
+    ".......OBBOOSSO......OBBOOSSO...",
+    ".......OBBOOccO......OCCOOSSO...",
+    ".......OCCOOOOO......OOOOOccO...",
+    ".......OOOO..............OOOO...",
+  ],
+];
+
+// ---------------------------------------------------------------
+// 2. HOW YOUR PET BEHAVES. Times are in seconds.
+// ---------------------------------------------------------------
+const WALK_SPEED = 14;        // pixels a second
+const SIT_TIME = [3, 7];      // sits between 3 and 7 seconds
+const NAP_TIME = [8, 16];
+const NAP_CHANCE = 0.3;       // after sitting, 30% naps and 70% walks
+
+// ---------------------------------------------------------------
+// 3. THE ROOM. Sky colors follow the clock on your device.
+// ---------------------------------------------------------------
+function drawRoom() {
+  const floor = H - 30;
+  const hour = new Date().getHours();
+  const night = hour < 6 || hour >= 19;
+  const golden = hour === 6 || hour === 18;
+
+  box(0, 0, W, floor, "#c9bfae");                       // wall
+  box(0, floor - 4, W, 4, "#e9e2d4");                   // baseboard
+  box(0, floor, W, H - floor, "#8a4b32");               // floor
+  for (let y = floor + 7; y < H; y += 8) box(0, y, W, 1, "#743d29");
+
+  const x = Math.round(W * 0.5) - 22, y = Math.max(8, floor - 66);
+  box(x - 3, y - 3, 50, 42, "#efe9dc");                 // window frame
+  box(x, y, 44, 36, night ? "#1f2a4d" : golden ? "#e9a56b" : "#8ec5ea");
+  if (night) {
+    for (const [sx, sy] of [[6, 6], [17, 12], [31, 5], [38, 15], [10, 20]]) box(x + sx, y + sy, 1, 1, "#fff");
+    box(x + 30, y + 9, 5, 5, "#f4ecc8");
+  }
+  box(x, y + 28, 44, 8, night ? "#26402f" : "#5f9a5a"); // grass
+  box(x + 21, y, 2, 36, "#efe9dc");
+  box(x, y + 17, 44, 2, "#efe9dc");
+
+  const rug = Math.round(W * 0.5) - 34;
+  box(rug, floor + 14, 68, 11, "#2f5c43");              // rug
+  box(rug + 3, floor + 16, 62, 7, "#3d7355");
+}
+
+// ---------------------------------------------------------------
+// 4. THE ENGINE. You can leave this part alone.
+// ---------------------------------------------------------------
+const button = document.getElementById("room");
+const canvas = document.getElementById("screen");
+const ctx = canvas.getContext("2d");
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let W = 160, H = 100;
+
+button.setAttribute("aria-label", "Pet " + NAME);
+document.title = NAME;
+
+function resize() {
+  const shape = innerWidth / innerHeight;
+  if (shape >= 1) { H = 100; W = Math.round(H * shape); } else { W = 90; H = Math.round(W / shape); }
+  canvas.width = W;
+  canvas.height = H;
+  pet.x = Math.min(Math.max(pet.x, 20), W - 20);
+  pet.goal = Math.min(Math.max(pet.goal, 20), W - 20);
+}
+
+function box(x, y, w, h, color) { ctx.fillStyle = color; ctx.fillRect(x, y, w, h); }
+
+function draw(rows, centerX, bottom, flip) {
+  const width = Math.max(...rows.map((r) => r.length));
+  const left = Math.round(centerX - width / 2), top = bottom - rows.length;
+  rows.forEach((row, y) => [...row].forEach((letter, x) => {
+    if (COLORS[letter]) box(left + (flip ? width - 1 - x : x), top + y, 1, 1, COLORS[letter]);
+  }));
+}
+
+const between = ([a, b]) => a + Math.random() * (b - a);
+const pet = { x: 80, goal: 80, doing: "sit", left: 2, happy: 0 };
+let hearts = [];
+
+function decide() {
+  if (pet.doing === "sit" && Math.random() < NAP_CHANCE) { pet.doing = "nap"; pet.left = between(NAP_TIME); }
+  else if (pet.doing !== "walk" && !calm) { pet.doing = "walk"; pet.goal = 20 + Math.random() * (W - 40); }
+  else { pet.doing = "sit"; pet.left = between(SIT_TIME); }
+}
+
+function petHim() {
+  pet.doing = "sit";
+  pet.left = between(SIT_TIME);
+  pet.happy = 1.6;
+  hearts.push({ x: pet.x + Math.random() * 12 - 6, age: 0 });
+}
+
+const HEART = [".r.r.", "rrrrr", "rrrrr", ".rrr.", "..r.."];
+
+let last = performance.now();
+function frame(now) {
+  const dt = Math.min(0.1, (now - last) / 1000);
+  last = now;
+  pet.happy = Math.max(0, pet.happy - dt);
+
+  if (pet.doing === "walk") {
+    const step = WALK_SPEED * dt, gap = pet.goal - pet.x;
+    if (Math.abs(gap) <= step) decide(); else pet.x += Math.sign(gap) * step;
+  } else if ((pet.left -= dt) <= 0) decide();
+
+  drawRoom();
+  const ground = H - 9;
+  if (pet.doing === "walk") draw(WALK[Math.floor(now / 160) % WALK.length], pet.x, ground, pet.goal > pet.x);
+  else if (pet.doing === "nap") draw(NAP, pet.x, ground);
+  else draw(pet.happy ? HAPPY : now % 3800 < 160 ? BLINK : SIT, pet.x, ground);
+
+  hearts = hearts.filter((h) => (h.age += dt) < 1.4);
+  for (const h of hearts) {
+    const top = Math.round(ground - 34 - (calm ? 0 : h.age * 14));
+    HEART.forEach((row, y) => [...row].forEach((c, x) => c === "r" && box(Math.round(h.x) + x - 2, top + y, 1, 1, "#e0484f")));
+  }
+  requestAnimationFrame(frame);
+}
+
+button.addEventListener("click", petHim);
+addEventListener("resize", resize);
+resize();
+pet.x = pet.goal = W / 2;
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

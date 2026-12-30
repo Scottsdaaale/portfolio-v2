@@ -14,6 +14,7 @@ import JobHuntingIsAFunnelProblem from '@/content/blog/job-hunting-is-a-funnel-p
 import HowToBuildAJobHuntSystemWithClaudeCode from '@/content/blog/how-to-build-a-job-hunt-system-with-claude-code';
 import HowIKeptWebinarRegistrationsFromWreckingOurCRM from '@/content/blog/how-i-kept-1900-webinar-registrations-from-wrecking-our-crm';
 import IBuiltABotThatReviewsMySavedReels from '@/content/blog/i-built-a-bot-that-reviews-my-saved-reels';
+import HowToMakeAPixelVersionOfYourPet from '@/content/blog/how-to-make-a-pixel-version-of-your-pet';
 import IPutMyCatOnBothOfMyTvs from '@/content/blog/i-put-my-cat-on-both-of-my-tvs';
 
 export interface BlogPost {
@@ -31,6 +32,18 @@ export interface BlogPost {
 
 // This will store our blog posts - you can later move this to a CMS or markdown files
 const blogPosts: BlogPost[] = [
+  {
+    slug: 'how-to-make-a-pixel-version-of-your-pet',
+    topic: 'ai',
+    title: 'How to Make a Pixel Version of Your Pet',
+    description:
+      'Turn photos of your pet into a pixel pet that walks, naps, and likes being petted. Includes a free starter page and the prompts to paste in. You don\'t need to know how to code.',
+    publishedAt: '2026-12-30',
+    tags: ['Tutorial', 'Pixel Art', 'Claude', 'Side Projects'],
+    readingTime: 5,
+    content: HowToMakeAPixelVersionOfYourPet,
+    draft: false,
+  },
   {
     slug: 'i-put-my-cat-on-both-of-my-tvs',
     topic: 'ai',
