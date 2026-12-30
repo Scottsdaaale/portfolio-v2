@@ -60,6 +60,10 @@ section.year h2 { font-size: clamp(64px, 9vw, calc(132px * var(--k))); line-heig
 .body hr { max-width: 36em; margin: 2.6em 0; border: 0; border-top: 2px solid var(--line); }
 .body hr + p { color: var(--grey); font-size: 0.9em; }
 .body img { display: block; width: 100%; max-width: 560px; height: auto; margin: 2.4em 0; }
+.body .photo { max-width: 760px; margin: 2.4em 0; }
+.body .photo img { max-width: none; margin: 0; border-radius: 14px; }
+.body .photo figcaption { margin-top: 12px; max-width: 40em; color: var(--grey); font-size: 0.85em; line-height: 1.45; }
+.body .photoNeeded { padding: 22px 24px; border: 2px dashed var(--c); border-radius: 14px; color: var(--grey); }
 
 .more { margin-top: var(--between); }
 .more h2 { font-size: clamp(38px, 4.3vw, calc(62px * var(--k))); }

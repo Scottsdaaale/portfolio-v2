@@ -3,6 +3,9 @@ import { getBlogPosts } from "@/lib/blog";
 import { Site } from "@/components/site";
 import { BlogContent } from "@/components/blog-content";
 
+// Looks for newly due posts every hour (see lib/blog.ts).
+export const revalidate = 3600;
+
 export const metadata: Metadata = {
   title: "Blog - Scotty Peterson | Developer, Hiker, Musician & More",
   description: "My thoughts on development, tech, camping, hiking, plants, music, guitar, video games, and whatever else catches my interest. Personal stories and insights from a marketing technologist who has way too many hobbies.",

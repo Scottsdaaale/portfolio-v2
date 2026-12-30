@@ -1,6 +1,9 @@
 import { MetadataRoute } from 'next'
 import { getBlogPosts } from '@/lib/blog'
 
+// Looks for newly due posts every hour (see lib/blog.ts).
+export const revalidate = 3600;
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = 'https://www.scottypeterson.net'
   const posts = await getBlogPosts()

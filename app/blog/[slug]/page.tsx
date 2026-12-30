@@ -4,6 +4,9 @@ import { getBlogPost, getBlogPosts } from "@/lib/blog";
 import { Site } from "@/components/site";
 import { BlogPostContent } from "@/components/blog-post-content";
 
+// Looks for newly due posts every hour (see lib/blog.ts).
+export const revalidate = 3600;
+
 interface BlogPostPageProps {
   params: Promise<{ slug: string }>;
 }

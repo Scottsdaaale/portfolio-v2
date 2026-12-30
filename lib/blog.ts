@@ -14,6 +14,7 @@ import JobHuntingIsAFunnelProblem from '@/content/blog/job-hunting-is-a-funnel-p
 import HowToBuildAJobHuntSystemWithClaudeCode from '@/content/blog/how-to-build-a-job-hunt-system-with-claude-code';
 import HowIKeptWebinarRegistrationsFromWreckingOurCRM from '@/content/blog/how-i-kept-1900-webinar-registrations-from-wrecking-our-crm';
 import IBuiltABotThatReviewsMySavedReels from '@/content/blog/i-built-a-bot-that-reviews-my-saved-reels';
+import IPutMyCatOnBothOfMyTvs from '@/content/blog/i-put-my-cat-on-both-of-my-tvs';
 
 export interface BlogPost {
   slug: string;
@@ -30,6 +31,18 @@ export interface BlogPost {
 
 // This will store our blog posts - you can later move this to a CMS or markdown files
 const blogPosts: BlogPost[] = [
+  {
+    slug: 'i-put-my-cat-on-both-of-my-tvs',
+    topic: 'ai',
+    title: 'I Put a Pixel Version of My Cat on Both of My TVs',
+    description:
+      'Miso is a real cat. He\'s also a pixel cat with five rooms, a fishing pond, and strong opinions about birds, and he\'s in the same spot on every screen in my house.',
+    publishedAt: '2026-12-30',
+    tags: ['Claude Code', 'Home Server', 'Android TV', 'Pixel Art', 'Side Projects'],
+    readingTime: 4,
+    content: IPutMyCatOnBothOfMyTvs,
+    draft: false,
+  },
   {
     slug: 'how-i-kept-1900-webinar-registrations-from-wrecking-our-crm',
     topic: 'marketing',
@@ -259,11 +272,16 @@ const blogPosts: BlogPost[] = [
   },
 ];
 
+// Posts come out on their date in New York. The blog pages refresh themselves every hour (`revalidate`),
+// so a post with a future date goes live by itself, without a new build.
+const today = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(new Date());
+
 export async function getBlogPosts(): Promise<BlogPost[]> {
-  // Filter out draft posts in production
-  const posts = process.env.NODE_ENV === 'production' 
-    ? blogPosts.filter(post => !post.draft)
-    : blogPosts;
+  // Drafts and future posts only show while working on the site
+  const now = today();
+  const posts = process.env.NODE_ENV === 'production'
+    ? blogPosts.filter(post => !post.draft && post.publishedAt <= now)
+    : [...blogPosts];
   
   // Sort by published date (newest first)
   return posts.sort((a, b) => 
