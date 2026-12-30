@@ -37,15 +37,7 @@ export function Product() {
         width={2800}
         height={1440}
         sizes="(min-width: 1800px) 76vw, 92vw"
-        className={`${styles.shot} ${styles.wideOnly}`}
-      />
-      <Shot
-        name="mymedpath-overview-phone"
-        alt="The MyMedPath manager dashboard on a phone"
-        width={1170}
-        height={2325}
-        sizes="92vw"
-        className={`${styles.shot} ${styles.phoneOnly}`}
+        className={styles.shot}
       />
       <div className={styles.duo}>
         <figure className={styles.wideOnly}>
@@ -65,16 +57,8 @@ export function Product() {
             alt="A certificate marked as met by the AI review, with its reasoning, waiting for a manager"
             width={2800}
             height={2000}
-            sizes="(min-width: 1800px) 38vw, 46vw"
-            className={`${styles.shot} ${styles.wideOnly}`}
-          />
-          <Shot
-            name="mymedpath-review-phone"
-            alt="A certificate marked as met by the AI review, on a phone"
-            width={1170}
-            height={2340}
-            sizes="92vw"
-            className={`${styles.shot} ${styles.phoneOnly}`}
+            sizes="(min-width: 1800px) 38vw, (min-width: 900px) 46vw, 92vw"
+            className={styles.shot}
           />
           <figcaption>The AI review of a certificate, with sample data</figcaption>
         </figure>

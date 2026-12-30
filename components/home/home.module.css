@@ -191,7 +191,6 @@
 .duo figure { margin: 0; }
 .duo .shot { margin: 0; }
 .root .shot + .duo { margin-top: clamp(16px, 1.8vw, 28px); }
-.phoneOnly { display: block; }
 .wideOnly { display: none; }
 .root .jobsTitle { margin-top: clamp(56px, 6vw, 96px); font-size: clamp(28px, 3vw, calc(44px * var(--k))); font-weight: 300; }
 
@@ -273,7 +272,6 @@
   .duo { grid-template-columns: 1fr 1fr; gap: clamp(16px, 1.8vw, 28px); }
   /* Widths follow each picture's shape, so the two end level. */
   .site { grid-template-columns: 1.2286fr 1fr; }
-  .phoneOnly { display: none; }
   .wideOnly { display: block; }
   .times dd { height: 68px; margin-top: 0; line-height: 68px; }
   .times dt { position: absolute; z-index: 1; margin: 21px 0 0 22px; }
