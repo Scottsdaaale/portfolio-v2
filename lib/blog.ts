@@ -15,7 +15,6 @@ import HowToBuildAJobHuntSystemWithClaudeCode from '@/content/blog/how-to-build-
 import HowIKeptWebinarRegistrationsFromWreckingOurCRM from '@/content/blog/how-i-kept-1900-webinar-registrations-from-wrecking-our-crm';
 import IBuiltABotThatReviewsMySavedReels from '@/content/blog/i-built-a-bot-that-reviews-my-saved-reels';
 import HowToMakeAPixelVersionOfYourPet from '@/content/blog/how-to-make-a-pixel-version-of-your-pet';
-import IPutMyCatOnBothOfMyTvs from '@/content/blog/i-put-my-cat-on-both-of-my-tvs';
 
 export interface BlogPost {
   slug: string;
@@ -42,18 +41,6 @@ const blogPosts: BlogPost[] = [
     tags: ['Tutorial', 'Pixel Art', 'Claude', 'Side Projects'],
     readingTime: 5,
     content: HowToMakeAPixelVersionOfYourPet,
-    draft: false,
-  },
-  {
-    slug: 'i-put-my-cat-on-both-of-my-tvs',
-    topic: 'ai',
-    title: 'I Put a Pixel Version of My Cat on Both of My TVs',
-    description:
-      'Miso is a real cat. He\'s also a pixel cat with five rooms, a fishing pond, and strong opinions about birds, and he\'s in the same spot on every screen in my house.',
-    publishedAt: '2026-12-30',
-    tags: ['Claude Code', 'Home Server', 'Android TV', 'Pixel Art', 'Side Projects'],
-    readingTime: 4,
-    content: IPutMyCatOnBothOfMyTvs,
     draft: false,
   },
   {

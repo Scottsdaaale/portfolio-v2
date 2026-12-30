@@ -2,7 +2,7 @@ export default function HowToMakeAPixelVersionOfYourPet() {
   return (
     <div>
       <p>
-        I have a <a href="/blog/i-put-my-cat-on-both-of-my-tvs">pixel version of my cat</a> on my TVs, my phone, and my computer. This is how to make one of your own pet, even if you&apos;ve never written code.
+        I have a pixel version of my cat, Miso, on my TVs, my phone, and my computer. This is how to make one of your own pet, even if you&apos;ve never written code.
       </p>
 
       <p>
@@ -169,7 +169,7 @@ already have if you can. Give me the whole file.`}</code></pre>
       </ul>
 
       <p>
-        Each screen gets its own copy of your pet this way. Mine is the same cat everywhere because a small server at home keeps track of him, and <a href="/blog/i-put-my-cat-on-both-of-my-tvs">the story of building Miso</a> covers how that works. I&apos;d save it for last.
+        Each screen gets its own copy of your pet this way. Mine is the same cat everywhere because a small server at home keeps track of him. I&apos;d save that part for last.
       </p>
 
       <p>

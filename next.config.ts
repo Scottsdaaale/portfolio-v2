@@ -70,6 +70,11 @@ const nextConfig: NextConfig = {
       // === BLOG POST REDIRECTS ===
       // For removed blog posts - redirect to existing relevant content
       {
+        source: '/blog/i-put-my-cat-on-both-of-my-tvs',
+        destination: '/blog/how-to-make-a-pixel-version-of-your-pet',
+        permanent: true,
+      },
+      {
         source: '/blog/elevate-your-workspace-building-the-ultimate-desk-setup',
         destination: '/blog',
         permanent: true,
